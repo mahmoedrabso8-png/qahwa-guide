@@ -15,13 +15,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const pid = el.getAttribute("data-product");
       const store = el.getAttribute("data-store");
       const item = cfg.products[pid];
-      if (!item || !item[store]) return;
+      if (!item) return;
 
       let url = item[store];
-      if (store === "amazon" && cfg.AMAZON_TAG) {
+      if (store === "amazon" && item.asin && !url) {
+        url = `https://www.amazon.sa/dp/${encodeURIComponent(item.asin)}`;
+      }
+      if (!url) return;
+
+      if (store === "amazon" && cfg.AMAZON_TAG && !url.includes("tag=")) {
         const sep = url.includes("?") ? "&" : "?";
         url = `${url}${sep}tag=${encodeURIComponent(cfg.AMAZON_TAG)}`;
-      } else if (store === "noon" && cfg.NOON_UTM) {
+      } else if (store === "noon" && cfg.NOON_UTM && !url.includes("utm_source=")) {
         const sep = url.includes("?") ? "&" : "?";
         url = `${url}${sep}${cfg.NOON_UTM}`;
       }
@@ -30,6 +35,60 @@ document.addEventListener("DOMContentLoaded", () => {
       el.rel = "nofollow sponsored noopener";
     });
   }
+
+  // 2b. Inline SVG Category Visuals for Product Boxes (0 external requests, 0 CLS)
+  const SVG_ICONS = {
+    espresso: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="12" y="10" width="40" height="44" rx="6" fill="#2c1810"/><rect x="18" y="16" width="28" height="10" rx="3" fill="#c98847"/><path d="M24 28h16v6a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4v-6Z" fill="#d9ccc0"/><path d="M40 30h8a2 2 0 0 1 0 4h-8" stroke="#c98847" stroke-width="2.5"/><rect x="25" y="42" width="14" height="9" rx="2" fill="#fff"/><path d="M16 52h32" stroke="#c98847" stroke-width="3" stroke-linecap="round"/></svg>`,
+    auto: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="6" fill="#2c1810"/><rect x="17" y="13" width="30" height="14" rx="3" fill="#4e2e20"/><circle cx="24" cy="20" r="3" fill="#c98847"/><circle cx="32" cy="20" r="2.5" fill="#d9ccc0"/><circle cx="40" cy="20" r="2.5" fill="#d9ccc0"/><path d="M27 31v7m10-7v7" stroke="#d9ccc0" stroke-width="2.5" stroke-linecap="round"/><rect x="23" y="41" width="18" height="10" rx="2" fill="#fff"/><path d="M16 53h32" stroke="#c98847" stroke-width="3" stroke-linecap="round"/></svg>`,
+    capsule: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 14h28l4 38H14l4-38Z" fill="#2c1810"/><rect x="24" y="20" width="16" height="8" rx="4" fill="#c98847"/><rect x="25" y="38" width="14" height="11" rx="2" fill="#fff"/><path d="M12 52h40" stroke="#c98847" stroke-width="3" stroke-linecap="round"/></svg>`,
+    turkish: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M22 16h20l5 32a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4l5-32Z" fill="#c98847"/><path d="M19 16c4-5 22-5 26 0" stroke="#2c1810" stroke-width="3" stroke-linecap="round"/><path d="M44 24h9a3 3 0 0 1 0 6h-7" stroke="#2c1810" stroke-width="3" stroke-linecap="round"/><rect x="15" y="52" width="34" height="4" rx="2" fill="#2c1810"/></svg>`,
+    grinder: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M20 10h24l-5 16H25L20 10Z" fill="#c98847"/><rect x="22" y="26" width="20" height="24" rx="4" fill="#2c1810"/><circle cx="32" cy="36" r="5" stroke="#c98847" stroke-width="2.5"/><rect x="18" y="50" width="28" height="4" rx="2" fill="#4e2e20"/></svg>`
+  };
+  const pickVisualType = (text, pid) => {
+    const s = `${text} ${pid}`.toLowerCase();
+    if (/grinder|baratza|eureka|fellow|1zpresso|مطحن|طاحون|أدوات|ميزان|تامبر/.test(s)) return "grinder";
+    if (/turkish|arabic|dallah|okka|saudi|ترك|دلة|عرب|سعود/.test(s)) return "turkish";
+    if (/nespresso|dolce|vertuo|capsule|كبسول|نسبريسو|دولتشي/.test(s)) return "capsule";
+    if (/philips|magnifica|dinamica|jura|siemens|bosch|melitta|أوتوماتيك|اوتوماتيك/.test(s)) return "auto";
+    return "espresso";
+  };
+  document.querySelectorAll(".product-box, .product-card, .machine-card").forEach((box) => {
+    if (box.querySelector("img, .product-visual")) return;
+    const prodEl = box.querySelector("[data-product]");
+    const titleEl = box.querySelector("h3, h2");
+    if (!prodEl && !titleEl) return;
+    const pid = prodEl ? prodEl.getAttribute("data-product") || "" : "";
+    const kind = pickVisualType(titleEl ? titleEl.textContent : "", pid);
+    const badge = document.createElement("div");
+    badge.className = "product-visual";
+    badge.innerHTML = SVG_ICONS[kind] || SVG_ICONS.espresso;
+    const hdr = box.querySelector(".product-box-header");
+    if (hdr) hdr.prepend(badge);
+    else box.prepend(badge);
+  });
+
+  // 2c. Instant Client-Side Filter for Guide & Machine Grids
+  document.querySelectorAll(".articles-grid").forEach((grid) => {
+    const cards = Array.from(grid.querySelectorAll(".article-card"));
+    if (cards.length < 4) return;
+    const wrap = document.createElement("div");
+    wrap.className = "grid-filter";
+    wrap.innerHTML = `<input type="search" class="grid-filter-input" placeholder="ابحث باسم المكينة أو الماركة أو الميزانية..." aria-label="تصفية الأدلة" /><span class="grid-filter-count">${cards.length} دليل</span>`;
+    grid.parentNode.insertBefore(wrap, grid);
+    const input = wrap.querySelector("input");
+    const count = wrap.querySelector(".grid-filter-count");
+    const norm = (s) => String(s || "").toLowerCase().replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+    input.addEventListener("input", () => {
+      const q = norm(input.value.trim());
+      let shown = 0;
+      cards.forEach((c) => {
+        const hit = !q || norm(c.textContent).includes(q);
+        c.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+      count.textContent = `${shown} من ${cards.length}`;
+    });
+  });
 
   // 3. Homepage Interactive Machine Finder
   const finderForm = document.getElementById("machine-finder-form");
