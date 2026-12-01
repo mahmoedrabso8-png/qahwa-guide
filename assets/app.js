@@ -151,4 +151,19 @@ document.addEventListener("DOMContentLoaded", () => {
       resultBox.classList.add("show");
     });
   }
+
+  // 4. E-E-A-T Editorial Methodology & Affiliate Transparency Box
+  const mainEl = document.querySelector("main");
+  const isMetaPage = /\/(about|contact|privacy|affiliate-disclosure)(\.html)?\/?$/.test(location.pathname);
+  if (mainEl && !isMetaPage && !document.querySelector(".eeat-box")) {
+    const box = document.createElement("aside");
+    box.className = "eeat-box";
+    box.setAttribute("aria-label", "منهجية المراجعة والشفافية");
+    box.innerHTML = `
+      <h2>منهجية التقييم وتحديث الأسعار في دليل القهوة</h2>
+      <p>نقيّم مكائن القهوة والمطاحن وفق معايير عملية تشمل: ثبات الحرارة والضغط (PID / 9–15 بار)، جودة التبخير وسهولة الصيانة، وتوافر قطع الغيار والكبسولات في أسواق الخليج (السعودية والإمارات والكويت) ومصر.</p>
+      <p>التوصيات مستقلة، وقد نربح عمولة تسويقية دون أي تكلفة إضافية عليك عند الشراء عبر روابطنا الموثقة في أمازون أو نون. <a href="/about">معايير المراجعة</a> · <a href="/affiliate-disclosure">سياسة الإفصاح</a></p>
+    `;
+    mainEl.appendChild(box);
+  }
 });

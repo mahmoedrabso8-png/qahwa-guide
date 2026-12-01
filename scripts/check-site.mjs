@@ -13,8 +13,11 @@ const files = walk('.');
 const htmls = files.filter((f) => f.endsWith('.html'));
 const errors = [];
 
-for (const file of ['ads.txt', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'assets/affiliate-config.js', 'assets/app.js', 'assets/style.css']) {
+for (const file of ['ads.txt', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'assets/affiliate-config.js', 'assets/app.js', 'assets/style.css']) {
   if (!fs.existsSync(file)) errors.push(`Missing required file: ${file}`);
+}
+if (fs.existsSync('llms.txt') && !fs.readFileSync('llms.txt', 'utf8').includes('qahwa.maelumatii.com')) {
+  errors.push('llms.txt missing approved domain qahwa.maelumatii.com');
 }
 
 let ldCount = 0;
