@@ -2,7 +2,7 @@
   --espresso: #23140d;
   --roast: #4a2c20;
   --crema: #c88a4b;
-  --crema-dark: #a66d33;
+  --crema-dark: #7d4f1f;
   --bg: #faf7f2;
   --surface: #ffffff;
   --text: #241e1a;
@@ -566,3 +566,39 @@ tr:nth-child(even) td { background: #fcfaf7; }
   .nav-links.open { display: flex; }
   .nav-links a { width: 100%; }
 }
+
+/* Inline store buttons */
+.btn-sm {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin: 4px 4px 4px 0;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+  vertical-align: middle;
+}
+.btn-sm:hover { text-decoration: underline; }
+.btn-amazon.btn-sm { border: 1px solid #c88a00; }
+.article-body li .btn-sm { margin-top: 6px; }
+.store-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.store-row .btn-sm { margin: 0; flex: 0 1 auto; }
+
+/* tap targets: inline article links at least 24px tall */
+.article-body a:not(.btn), .related-box a, .breadcrumbs a, .cross-sell a, .acc-item a, .store-row a, .footer-grid a, .site-footer li a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+}
+.related-box li, .site-footer li { margin-bottom: 4px; }
+.article-card h3 a, .article-card .card-footer a, .silo-card, .section-header a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 3px;
+  box-sizing: border-box;
+}
+.silo-card { display: block; }

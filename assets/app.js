@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let rec = {
         title: "مكينة HiBREW H10B",
         desc: "أفضل بداية اقتصادية للقهوة المختصة بحدود 500 ريال مع تحكم بالحرارة وعصا تبخير.",
-        link: "espresso-machines/best-under-500-sar.html",
+        link: "/espresso-machines/best-under-500-sar",
         cta: "اقرأ دليل مكائن الـ 500 ريال"
       };
 
@@ -51,35 +51,35 @@ document.addEventListener("DOMContentLoaded", () => {
         rec = {
           title: "نسبريسو إينيسيا أو فيرتو بوب",
           desc: "أسرع كوب قهوة بدون فوضى وتنظيف في ثوانٍ مع توفر ضخم للكبسولات في السعودية.",
-          link: "capsule-turkish/best-capsule-turkish.html",
+          link: "/capsule-turkish/best-capsule-turkish",
           cta: "تصفح دليل مكائن الكبسولات والتركية"
         };
       } else if (type === "turkish") {
         rec = {
           title: "أرزوم أوكا مينيو (Arzum Okka)",
           desc: "تطبخ القهوة التركية على نار هادئة بوجه غني وتفصل تلقائياً بدون فوران.",
-          link: "capsule-turkish/best-capsule-turkish.html",
+          link: "/capsule-turkish/best-capsule-turkish",
           cta: "اقرأ مقارنة القهوة التركية"
         };
       } else if (type === "auto" || budget === "high") {
         rec = {
           title: "فيليبس 5500 LatteGo أو ديلونجي ماجنيفيكا إيفو",
           desc: "تطحن الحبوب وتبخر الحليب بضغطة زر واحدة — مثالية للعائلات والمكاتب.",
-          link: "automatic-machines/best-automatic-machines.html",
+          link: "/automatic-machines/best-automatic-machines",
           cta: "اقرأ دليل المكائن الأوتوماتيكية"
         };
       } else if (budget === "mid") {
         rec = {
           title: "ديلونجي ديديكا EC685 ضد هايبرو H10A",
           desc: "الفئة الذهبية بحدود 1000 ريال — شاهد المقارنة المباشرة لاختيار الأنسب لك.",
-          link: "comparisons/delonghi-dedica-vs-hibrew-h10a.html",
+          link: "/comparisons/delonghi-dedica-vs-hibrew-h10a",
           cta: "شاهد المقارنة المباشرة"
         };
       } else if (budget === "pro") {
         rec = {
           title: "سيج / بريفيل باريستا اكسبرس",
           desc: "مكينة احترافية بمطحنة مدمجة تمنحك تجربة الكافيهات المختصة في المنزل.",
-          link: "comparisons/sage-barista-express-vs-delonghi-la-specialista.html",
+          link: "/comparisons/sage-barista-express-vs-delonghi-la-specialista",
           cta: "اقرأ مقارنة المكائن الاحترافية"
         };
       }

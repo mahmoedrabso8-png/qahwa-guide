@@ -1,95 +1,156 @@
 /**
- * ملف إدارة روابط الأفلييت المركزي (أمازون السعودية + نون)
- * عدّل قيمة AMAZON_TAG و NOON_REF هنا مرة واحدة لتحديث جميع أزرار الموقع تلقائياً.
+ * ملف إدارة روابط الأفلييت المركزي الشامل (لجميع الـ 75 مقالاً في الموقع)
+ * عدّل AMAZON_TAG و NOON_UTM هنا مرة واحدة لتحديث جميع أزرار الشراء في كامل الموقع تلقائياً.
  */
 window.AFFILIATE_CONFIG = {
   AMAZON_TAG: "zezo0b8-21", // amazon.sa Associates tag
-  NOON_UTM: "utm_source=qahwaguide&utm_medium=affiliate", // أو استبدل الروابط بروابط ArabClicks / Admitad
+  NOON_UTM: "", // Noon short links (PRJ668480) used as is; plain search links get no tracking
 
   products: {
-    "hibrew-h10b": {
-      amazon: "https://www.amazon.sa/s?k=HiBREW+H10B+espresso+machine",
-      noon: "https://www.noon.com/saudi-ar/search/?q=HiBREW+H10B"
-    },
-    "hibrew-h10a": {
-      amazon: "https://www.amazon.sa/s?k=HiBREW+H10A+espresso+machine",
-      noon: "https://www.noon.com/saudi-ar/search/?q=HiBREW+H10A"
-    },
-    "nespresso-inissia": {
-      amazon: "https://www.amazon.sa/s?k=Nespresso+Inissia",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+Inissia"
-    },
-    "nespresso-vertuo-pop": {
-      amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Pop",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+Vertuo+Pop"
-    },
-    "dolce-gusto-mini-me": {
-      amazon: "https://www.amazon.sa/s?k=Dolce+Gusto+Mini+Me",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Dolce+Gusto+Mini+Me"
-    },
-    "nikai-15bar": {
-      amazon: "https://www.amazon.sa/s?k=Nikai+espresso+coffee+maker+15+bar",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Nikai+espresso"
-    },
-    "delonghi-dedica": {
-      amazon: "https://www.amazon.sa/s?k=Delonghi+Dedica+EC685",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Delonghi+Dedica+EC685"
-    },
-    "arzum-okka-minico": {
-      amazon: "https://www.amazon.sa/s?k=Arzum+Okka+Turkish+coffee+machine",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Arzum+Okka"
-    },
-    "edison-turkish": {
-      amazon: "https://www.amazon.sa/s?k=Edison+Turkish+coffee+maker",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Edison+coffee"
-    },
-    "philips-5500": {
-      amazon: "https://www.amazon.sa/s?k=Philips+5500+LatteGo",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Philips+LatteGo"
-    },
-    "delonghi-magnifica-evo": {
-      amazon: "https://www.amazon.sa/s?k=Delonghi+Magnifica+Evo",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Delonghi+Magnifica+Evo"
-    },
-    "philips-2200": {
-      amazon: "https://www.amazon.sa/s?k=Philips+2200+espresso+machine",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Philips+2200+coffee"
-    },
-    "sage-barista-express": {
-      amazon: "https://www.amazon.sa/s?k=Sage+Breville+Barista+Express",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Breville+Barista+Express"
-    },
-    "delonghi-la-specialista": {
-      amazon: "https://www.amazon.sa/s?k=Delonghi+La+Specialista+Arte",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Delonghi+La+Specialista"
-    },
-    "baratza-encore-esp": {
-      amazon: "https://www.amazon.sa/s?k=Baratza+Encore+ESP+grinder",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Baratza+Encore+ESP"
-    },
-    "timemore-c3": {
-      amazon: "https://www.amazon.sa/s?k=Timemore+Chestnut+C3+coffee+grinder",
-      noon: "https://www.noon.com/saudi-ar/search/?q=Timemore+C3"
-    },
-    "df54-grinder": {
-      amazon: "https://www.amazon.sa/s?k=DF54+single+dose+coffee+grinder",
-      noon: "https://www.noon.com/saudi-ar/search/?q=coffee+grinder+espresso"
-    },
-    "coffee-scale": {
-      amazon: "https://www.amazon.sa/s?k=digital+coffee+scale+with+timer",
-      noon: "https://www.noon.com/saudi-ar/search/?q=ميزان+قهوة+رقمي"
-    },
-    "milk-pitcher": {
-      amazon: "https://www.amazon.sa/s?k=milk+frothing+pitcher+350ml+stainless",
-      noon: "https://www.noon.com/saudi-ar/search/?q=بتشر+تبخير+حليب"
-    },
-    "portafilter-51mm": {
-      amazon: "https://www.amazon.sa/s?k=bottomless+portafilter+51mm+Delonghi+Dedica",
-      noon: "https://www.noon.com/saudi-ar/search/?q=بورتافلتر+مكشوف+51"
-    },
-    "milk-frother": {
-      amazon: "https://www.amazon.sa/s?k=electric+milk+frother+nespresso",
-      noon: "https://www.noon.com/saudi-ar/search/?q=خفاق+حليب+كهربائي"
-    }
+    // --- الحزم 1 و 2 و 3 ---
+    "hibrew-h10b": { amazon: "https://www.amazon.sa/s?k=HiBREW+H10B+espresso+machine", noon: "https://s.noon.com/WZtyWq8s2KM" },
+    "hibrew-h10a": { amazon: "https://www.amazon.sa/s?k=HiBREW+H10A+espresso+machine", noon: "https://s.noon.com/miZJNUJJlGU" },
+    "hibrew-h10-plus": { amazon: "https://www.amazon.sa/s?k=HiBREW+H10+Plus+espresso", noon: "https://s.noon.com/LFJVk-fyZ4U" },
+    "nespresso-inissia": { amazon: "https://www.amazon.sa/s?k=Nespresso+Inissia", noon: "https://s.noon.com/-oaMNdkrO1U" },
+    "nespresso-essenza-mini": { amazon: "https://www.amazon.sa/s?k=Nespresso+Essenza+Mini", noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+Essenza+Mini" },
+    "nespresso-vertuo-pop": { amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Pop", noon: "https://s.noon.com/kecP60ZW3hs" },
+    "nespresso-lattissima-one": { amazon: "https://www.amazon.sa/s?k=Nespresso+Lattissima+One", noon: "https://s.noon.com/0rvbOyNow68" },
+    "nespresso-creatista-plus": { amazon: "https://www.amazon.sa/s?k=Nespresso+Creatista+Plus+Sage+Breville", noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+Creatista+Plus" },
+    "dolce-gusto-mini-me": { amazon: "https://www.amazon.sa/s?k=Dolce+Gusto+Mini+Me", noon: "https://s.noon.com/BFD_Iga5WYs" },
+    "nikai-15bar": { amazon: "https://www.amazon.sa/s?k=Nikai+espresso+coffee+maker+15+bar", noon: "https://s.noon.com/HHANdej3RhM" },
+    "delonghi-dedica": { amazon: "https://www.amazon.sa/s?k=Delonghi+Dedica+EC685", noon: "https://s.noon.com/Q7K_h6tDIts" },
+    "delonghi-dedica-arte": { amazon: "https://www.amazon.sa/s?k=Delonghi+Dedica+Arte+EC885", noon: "https://s.noon.com/Y4j5eMjIaL0" },
+    "delonghi-stilosa": { amazon: "https://www.amazon.sa/s?k=Delonghi+Stilosa+EC260", noon: "https://s.noon.com/dKM1xwKY1AQ" },
+    "delonghi-la-specialista": { amazon: "https://www.amazon.sa/s?k=Delonghi+La+Specialista+Arte", noon: "https://s.noon.com/i3_kjlvncEQ" },
+    "delonghi-magnifica-start": { amazon: "https://www.amazon.sa/s?k=Delonghi+Magnifica+Start", noon: "https://s.noon.com/0HzuB1RNINk" },
+    "delonghi-magnifica-evo": { amazon: "https://www.amazon.sa/s?k=Delonghi+Magnifica+Evo", noon: "https://s.noon.com/FaEPJ8n0PdM" },
+    "delonghi-dinamica-plus": { amazon: "https://www.amazon.sa/s?k=Delonghi+Dinamica+Plus", noon: "https://www.noon.com/saudi-ar/search/?q=Delonghi+Dinamica+Plus" },
+    "delonghi-rivelia": { amazon: "https://www.amazon.sa/s?k=Delonghi+Rivelia+coffee+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Delonghi+Rivelia" },
+    "delonghi-eletta-explore": { amazon: "https://www.amazon.sa/s?k=Delonghi+Eletta+Explore", noon: "https://s.noon.com/AXmOCzVCyuk" },
+    "philips-2200": { amazon: "https://www.amazon.sa/s?k=Philips+2200+espresso+machine", noon: "https://s.noon.com/Niy1KPYx19c" },
+    "philips-3300": { amazon: "https://www.amazon.sa/s?k=Philips+3300+LatteGo", noon: "https://www.noon.com/saudi-ar/search/?q=Philips+3300+LatteGo" },
+    "philips-4300": { amazon: "https://www.amazon.sa/s?k=Philips+4300+LatteGo", noon: "https://www.noon.com/saudi-ar/search/?q=Philips+4300+LatteGo" },
+    "philips-5500": { amazon: "https://www.amazon.sa/s?k=Philips+5500+LatteGo", noon: "https://s.noon.com/8HaPg2S3POk" },
+    "sage-barista-express": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Barista+Express", noon: "https://s.noon.com/Io7uIf_Ning" },
+    "sage-barista-express-impress": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Barista+Express+Impress", noon: "https://www.noon.com/saudi-ar/search/?q=Barista+Express+Impress" },
+    "sage-barista-pro": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Barista+Pro", noon: "https://s.noon.com/VKjlp6CLXcU" },
+    "sage-barista-touch": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Barista+Touch+SES880", noon: "https://s.noon.com/IV3cUX-SfRU" },
+    "sage-bambino-plus": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Bambino+Plus", noon: "https://s.noon.com/IVP1DONbX6Y" },
+    "sage-dual-boiler": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Dual+Boiler+BES920", noon: "https://s.noon.com/4bCWGUm4HPY" },
+    "sage-oracle-jet": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Oracle+Jet+Touch", noon: "https://www.noon.com/saudi-ar/search/?q=Breville+Oracle" },
+    "smeg-ecf02": { amazon: "https://www.amazon.sa/s?k=Smeg+ECF02+espresso+coffee+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Smeg+espresso" },
+    "flair-58": { amazon: "https://www.amazon.sa/s?k=Flair+58+Pro+2+espresso+maker", noon: "https://www.noon.com/saudi-ar/search/?q=Flair+espresso" },
+    "commercial-2group": { amazon: "https://www.amazon.sa/s?k=commercial+espresso+coffee+machine+2+group", noon: "https://www.noon.com/saudi-ar/search/?q=مكينة+قهوة+تجارية+للكافيهات" },
+    "gemilai-crm3605": { amazon: "https://www.amazon.sa/s?k=Gemilai+CRM3605+espresso+machine", noon: "https://s.noon.com/dI_so994RoU" },
+    "gaggia-classic-pro": { amazon: "https://www.amazon.sa/s?k=Gaggia+Classic+Pro+espresso+machine", noon: "https://s.noon.com/gQ3lyTwbon0" },
+    "lelit-anna": { amazon: "https://www.amazon.sa/s?k=Lelit+Anna+PL41TEM+espresso", noon: "https://s.noon.com/DJ4d8uq4ZTI" },
+    "lelit-marax": { amazon: "https://www.amazon.sa/s?k=Lelit+MaraX+PL62X", noon: "https://s.noon.com/9tPAyasGaR4" },
+    "lelit-bianca": { amazon: "https://www.amazon.sa/s?k=Lelit+Bianca+V3+espresso", noon: "https://s.noon.com/BQlGNu9tjQ4" },
+    "jura-e8": { amazon: "https://www.amazon.sa/s?k=Jura+E8+coffee+machine", noon: "https://s.noon.com/YgCdc7R0JTA" },
+    "arzum-okka-minico": { amazon: "https://www.amazon.sa/s?k=Arzum+Okka+Turkish+coffee+machine", noon: "https://s.noon.com/6SZPPM_AebE" },
+    "arzum-barista-pro": { amazon: "https://www.amazon.sa/s?k=Arzum+Okka+Espresso+Pro", noon: "https://s.noon.com/yuTZdFbrtU0" },
+    "edison-turkish": { amazon: "https://www.amazon.sa/s?k=Edison+Turkish+coffee+maker", noon: "https://s.noon.com/PvTiLIht2OM" },
+    "beko-turkish": { amazon: "https://www.amazon.sa/s?k=Beko+Turkish+coffee+maker", noon: "https://s.noon.com/tubthayNRVs" },
+    "dallah-alarab": { amazon: "https://www.amazon.sa/s?k=دلة+العرب+الكهربائية", noon: "https://s.noon.com/ZEHetsAOUQk" },
+    "edison-dallah": { amazon: "https://www.amazon.sa/s?k=دلة+إيديسون+السيف+غاليري", noon: "https://s.noon.com/YM8-DFrVKBY" },
+    "jano-dallah": { amazon: "https://www.amazon.sa/s?k=دلة+جانو+الكهربائية+السيف", noon: "https://s.noon.com/WfTebSxg3Go" },
+    "sokany-3in1": { amazon: "https://www.amazon.sa/s?k=HiBREW+H1A+4+in+1+capsule+coffee+maker", noon: "https://s.noon.com/cfb8hYzzWl4" },
+    "hibrew-h2b": { amazon: "https://www.amazon.sa/s?k=HiBREW+H2B+5+in+1+coffee+maker", noon: "https://s.noon.com/x3a_T0hVPYE" },
+    "wacaco-nanopresso": { amazon: "https://www.amazon.sa/s?k=Wacaco+Nanopresso+portable+espresso", noon: "https://s.noon.com/g6R0CwV7m1A" },
+    "wacaco-picopresso": { amazon: "https://www.amazon.sa/s?k=Wacaco+Picopresso", noon: "https://s.noon.com/BKvrO2S5ULQ" },
+    "hibrew-portable": { amazon: "https://www.amazon.sa/s?k=HiBREW+H4A+portable+coffee+maker", noon: "https://s.noon.com/_VIMK06a0jA" },
+    // --- الحزمة 5 الدفعة 4 ---
+    "1zpresso-zp6": { amazon: "https://www.amazon.sa/s?k=1Zpresso+ZP6+Special", noon: "https://www.noon.com/saudi-ar/search/?q=1Zpresso+ZP6+Special" },
+    "arzum-okka-milk": { amazon: "https://www.amazon.sa/s?k=Arzum+Okka+Rich+Spin", noon: "https://www.noon.com/saudi-ar/search/?q=Arzum+Okka+Rich+Spin" },
+    "bosch-verocafe": { amazon: "https://www.amazon.sa/s?k=Bosch+VeroCafe", noon: "https://www.noon.com/saudi-ar/search/?q=Bosch+VeroCafe" },
+    "budget-burr-grinder": { amazon: "https://www.amazon.sa/s?k=electric+burr+coffee+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=electric+burr+coffee+grinder" },
+    "decaf-coffee-saudi": { amazon: "https://www.amazon.sa/s?k=decaf+coffee+beans", noon: "https://www.noon.com/saudi-ar/search/?q=decaf+coffee+beans" },
+    "delonghi-primadonna-soul": { amazon: "https://www.amazon.sa/s?k=De%27Longhi+PrimaDonna+Soul", noon: "https://www.noon.com/saudi-ar/search/?q=De%27Longhi+PrimaDonna+Soul" },
+    "la-pavoni-europiccola": { amazon: "https://www.amazon.sa/s?k=La+Pavoni+Europiccola", noon: "https://www.noon.com/saudi-ar/search/?q=La+Pavoni+Europiccola" },
+    "nuova-simonelli-oscar2": { amazon: "https://www.amazon.sa/s?k=Nuova+Simonelli+Oscar+II", noon: "https://www.noon.com/saudi-ar/search/?q=Nuova+Simonelli+Oscar+II" },
+    "outin-nano": { amazon: "https://www.amazon.sa/s?k=Outin+Nano+portable+espresso", noon: "https://www.noon.com/saudi-ar/search/?q=Outin+Nano+portable+espresso" },
+    "quick-mill-silvano": { amazon: "https://www.amazon.sa/s?k=Quick+Mill+Silvano+Evo", noon: "https://www.noon.com/saudi-ar/search/?q=Quick+Mill+Silvano+Evo" },
+    "sage-barista-touch-impress": { amazon: "https://www.amazon.sa/s?k=Sage+Barista+Touch+Impress", noon: "https://www.noon.com/saudi-ar/search/?q=Sage+Barista+Touch+Impress" },
+    "smeg-bcc02": { amazon: "https://www.amazon.sa/s?k=Smeg+BCC02+coffee+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Smeg+BCC02+coffee+machine" },
+    "tamping-station": { amazon: "https://www.amazon.sa/s?k=espresso+tamping+station", noon: "https://www.noon.com/saudi-ar/search/?q=espresso+tamping+station" },
+    "wacaco-minipresso": { amazon: "https://www.amazon.sa/s?k=Wacaco+Minipresso", noon: "https://www.noon.com/saudi-ar/search/?q=Wacaco+Minipresso" },
+    // --- الحزمة 5 الدفعة 2 ---
+    "arabic-coffee-thermos": { amazon: "https://www.amazon.sa/s?k=Arabic+coffee+vacuum+flask", noon: "https://www.noon.com/saudi-ar/search/?q=Arabic+coffee+vacuum+flask" },
+    "ascaso-steel-duo": { amazon: "https://www.amazon.sa/s?k=Ascaso+Steel+Duo+PID", noon: "https://www.noon.com/saudi-ar/search/?q=Ascaso+Steel+Duo+PID" },
+    "cafelat-robot": { amazon: "https://www.amazon.sa/s?k=Cafelat+Robot+espresso", noon: "https://www.noon.com/saudi-ar/search/?q=Cafelat+Robot+espresso" },
+    "ecm-classika": { amazon: "https://www.amazon.sa/s?k=ECM+Classika+PID", noon: "https://www.noon.com/saudi-ar/search/?q=ECM+Classika+PID" },
+    "eureka-specialita": { amazon: "https://www.amazon.sa/s?k=Eureka+Mignon+Specialita", noon: "https://www.noon.com/saudi-ar/search/?q=Eureka+Mignon+Specialita" },
+    "fellow-ode-gen2": { amazon: "https://www.amazon.sa/s?k=Fellow+Ode+Gen+2+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=Fellow+Ode+Gen+2+grinder" },
+    "fellow-stagg-kettle": { amazon: "https://www.amazon.sa/s?k=Fellow+Stagg+EKG+kettle", noon: "https://www.noon.com/saudi-ar/search/?q=Fellow+Stagg+EKG+kettle" },
+    "gaggia-magenta": { amazon: "https://www.amazon.sa/s?k=Gaggia+Magenta+Prestige", noon: "https://www.noon.com/saudi-ar/search/?q=Gaggia+Magenta+Prestige" },
+    "home-coffee-roaster": { amazon: "https://www.amazon.sa/s?k=home+coffee+roaster", noon: "https://www.noon.com/saudi-ar/search/?q=home+coffee+roaster" },
+    "illy-y33": { amazon: "https://www.amazon.sa/s?k=illy+Y3.3+iperEspresso", noon: "https://www.noon.com/saudi-ar/search/?q=illy+Y3.3+iperEspresso" },
+    "jura-j8": { amazon: "https://www.amazon.sa/s?k=Jura+J8+Twin", noon: "https://www.noon.com/saudi-ar/search/?q=Jura+J8+Twin" },
+    "la-marzocco-micra": { amazon: "https://www.amazon.sa/s?k=La+Marzocco+Linea+Micra", noon: "https://www.noon.com/saudi-ar/search/?q=La+Marzocco+Linea+Micra" },
+    "lavazza-desea": { amazon: "https://www.amazon.sa/s?k=Lavazza+A+Modo+Mio+Desea", noon: "https://www.noon.com/saudi-ar/search/?q=Lavazza+A+Modo+Mio+Desea" },
+    "loveramics-cups": { amazon: "https://www.amazon.sa/s?k=Loveramics+cups", noon: "https://www.noon.com/saudi-ar/search/?q=Loveramics+cups" },
+    "nespresso-vertuo-creatista": { amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Creatista", noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+Vertuo+Creatista" },
+    "reusable-nespresso-pods": { amazon: "https://www.amazon.sa/s?k=reusable+refillable+Nespresso+capsules", noon: "https://www.noon.com/saudi-ar/search/?q=reusable+refillable+Nespresso+capsules" },
+    "rocket-appartamento": { amazon: "https://www.amazon.sa/s?k=Rocket+Appartamento", noon: "https://www.noon.com/saudi-ar/search/?q=Rocket+Appartamento" },
+    "saeco-xelsis": { amazon: "https://www.amazon.sa/s?k=Saeco+Xelsis+Suprema", noon: "https://www.noon.com/saudi-ar/search/?q=Saeco+Xelsis+Suprema" },
+    "xbloom-studio": { amazon: "https://www.amazon.sa/s?k=xBloom+coffee+machine", noon: "https://s.noon.com/gA-E34P4VKo" },
+    "bialetti-moka": { amazon: "https://www.amazon.sa/s?k=Bialetti+Moka+Express+3+cup", noon: "https://www.noon.com/saudi-ar/search/?q=موكا+بوت+بياليتي" },
+    "aeropress-original": { amazon: "https://www.amazon.sa/s?k=AeroPress+Coffee+Maker", noon: "https://www.noon.com/saudi-ar/search/?q=ايروبريس+قهوة" },
+    "cold-brew-maker": { amazon: "https://www.amazon.sa/s?k=Hario+Mizudashi+Cold+Brew+coffee+maker", noon: "https://s.noon.com/oEKGCuPhJ28" },
+    "ninja-iced-coffee": { amazon: "https://www.amazon.sa/s?k=Ninja+Hot+and+Iced+Coffee+Maker", noon: "https://s.noon.com/cSmbscbXa78" },
+    "black-decker-drip": { amazon: "https://www.amazon.sa/s?k=Black+Decker+drip+coffee+maker", noon: "https://s.noon.com/omODxQNDneE" },
+    "moccamaster-drip": { amazon: "https://www.amazon.sa/s?k=Technivorm+Moccamaster+coffee+brewer", noon: "https://s.noon.com/z4lrmPLFXh8" },
+    "ice-maker-countertop": { amazon: "https://www.amazon.sa/s?k=countertop+bullet+nugget+ice+maker+220v", noon: "https://www.noon.com/saudi-ar/search/?q=صانعة+ثلج+منزلية" },
+    "nespresso-capsules-pack": { amazon: "https://www.amazon.sa/s?k=Starbucks+LOR+Nespresso+capsules", noon: "https://s.noon.com/wdXhRd2f2fk" },
+
+    // --- المطاحن والإكسسوارات والماء والأكواب والسيروب ---
+    "baratza-encore-esp": { amazon: "https://www.amazon.sa/s?k=Baratza+Encore+ESP+grinder", noon: "https://s.noon.com/7k2B06aH1vo" },
+    "fellow-opus": { amazon: "https://www.amazon.sa/s?k=Fellow+Opus+conical+burr+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=Fellow+Opus" },
+    "timemore-c3": { amazon: "https://www.amazon.sa/s?k=Timemore+Chestnut+C3+coffee+grinder", noon: "https://s.noon.com/zpQdvtiOwCI" },
+    "df54-grinder": { amazon: "https://www.amazon.sa/s?k=DF54+single+dose+coffee+grinder", noon: "https://s.noon.com/_E0ISCRPdqc" },
+    "kingrinder-k6": { amazon: "https://www.amazon.sa/s?k=KINGrinder+K6+hand+coffee+grinder", noon: "https://s.noon.com/YxlH5oHxsqA" },
+    "1zpresso-j-ultra": { amazon: "https://www.amazon.sa/s?k=1Zpresso+J-Ultra+K-Ultra+coffee+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=1Zpresso+grinder" },
+    "comandante-c40": { amazon: "https://www.amazon.sa/s?k=Comandante+C40+MK4+coffee+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=Comandante+C40" },
+    "eureka-mignon": { amazon: "https://www.amazon.sa/s?k=Eureka+Mignon+Manuale+grinder", noon: "https://s.noon.com/FLMUGXlJd20" },
+    "timemore-scale": { amazon: "https://www.amazon.sa/s?k=Timemore+Black+Mirror+Basic+2+coffee+scale", noon: "https://s.noon.com/2RjaXkIha5I" },
+    "coffee-scale": { amazon: "https://www.amazon.sa/s?k=digital+coffee+scale+with+timer", noon: "https://s.noon.com/0NgLSCCpWXg" },
+    "milk-pitcher": { amazon: "https://www.amazon.sa/s?k=milk+frothing+pitcher+350ml+stainless", noon: "https://s.noon.com/gXFZOBmNDG8" },
+    "portafilter-51mm": { amazon: "https://www.amazon.sa/s?k=bottomless+portafilter+51mm+Delonghi+Dedica", noon: "https://s.noon.com/AfjH7RdqUbs" },
+    "puck-screen-kit": { amazon: "https://www.amazon.sa/s?k=espresso+puck+screen+58mm+54mm+dosing+funnel", noon: "https://www.noon.com/saudi-ar/search/?q=بك+سكرين+اسبريسو" },
+    "knock-box": { amazon: "https://www.amazon.sa/s?k=espresso+knock+box+tamping+station", noon: "https://www.noon.com/saudi-ar/search/?q=نوك+بوكس+قهوة" },
+    "milk-frother": { amazon: "https://www.amazon.sa/s?k=Nespresso+Aeroccino+milk+frother", noon: "https://s.noon.com/4p33TQEZzp0" },
+    "hibrew-frother": { amazon: "https://www.amazon.sa/s?k=HiBREW+M3+electric+milk+frother", noon: "https://s.noon.com/07fY8-zsKmM" },
+    "hario-v60-kit": { amazon: "https://www.amazon.sa/s?k=Hario+V60+coffee+dripper+kit+02", noon: "https://s.noon.com/8SVDLx7tWJs" },
+    "gooseneck-kettle": { amazon: "https://www.amazon.sa/s?k=electric+gooseneck+kettle+temperature+control", noon: "https://s.noon.com/eHm_31ALuS0" },
+    "wdt-tool": { amazon: "https://www.amazon.sa/s?k=WDT+espresso+distribution+tool", noon: "https://s.noon.com/2fUiHQgtGF0" },
+    "tamper-51mm": { amazon: "https://www.amazon.sa/s?k=calibrated+espresso+tamper+51mm", noon: "https://s.noon.com/tVqgQRQr1Mw" },
+    "delonghi-descaler": { amazon: "https://www.amazon.sa/s?k=Delonghi+EcoDecalk+descaler", noon: "https://s.noon.com/I9dBB1ZGebM" },
+    "urnex-cafiza": { amazon: "https://www.amazon.sa/s?k=Urnex+Cafiza+espresso+machine+cleaner", noon: "https://s.noon.com/NWHoYEAPCic" },
+    "brita-water-pitcher": { amazon: "https://www.amazon.sa/s?k=Brita+Marella+Maxtra+Pro+water+filter+pitcher", noon: "https://www.noon.com/saudi-ar/search/?q=ابريق+فلتر+ماء+بريتا" },
+    "bwt-water-filter": { amazon: "https://www.amazon.sa/s?k=BWT+Magnesium+Mineralizer+water+filter+pitcher", noon: "https://www.noon.com/saudi-ar/search/?q=فلتر+مياه+BWT" },
+    "fellow-carter-mug": { amazon: "https://www.amazon.sa/s?k=Fellow+Carter+Move+Mug", noon: "https://www.noon.com/saudi-ar/search/?q=كوب+فيلو+حراري" },
+    "stanley-yeti-mug": { amazon: "https://www.amazon.sa/s?k=Stanley+Trigger+Action+Yeti+Rambler+coffee+mug", noon: "https://www.noon.com/saudi-ar/search/?q=كوب+حراري+ستانلي" },
+    "monin-syrup": { amazon: "https://www.amazon.sa/s?k=Monin+caramel+vanilla+hazelnut+coffee+syrup", noon: "https://www.noon.com/saudi-ar/search/?q=سيروب+مونين+قهوة" },
+    "torani-syrup": { amazon: "https://www.amazon.sa/s?k=Torani+coffee+syrup+sauce+caramel", noon: "https://www.noon.com/saudi-ar/search/?q=سيروب+توراني+قهوة" },
+    "specialty-beans-saudi": { amazon: "https://www.amazon.sa/s?k=specialty+coffee+beans+espresso+whole+bean", noon: "https://s.noon.com/yF7G7QRpA54" },
+    // --- pack 5 (plain search links, no short links yet) ---
+    "nespresso-vertuo-next": { amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Next", noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+Vertuo+Next" },
+    "nespresso-citiz-platinum": { amazon: "https://www.amazon.sa/s?k=Nespresso+CitiZ+Platinum", noon: "https://www.noon.com/saudi-ar/search/?q=Nespresso+CitiZ+Platinum" },
+    "dolce-gusto-capsules": { amazon: "https://www.amazon.sa/s?k=Nescafe+Dolce+Gusto+capsules+Starbucks", noon: "https://www.noon.com/saudi-ar/search/?q=كبسولات+دولتشي+غوستو" },
+    "delonghi-ecp3531": { amazon: "https://www.amazon.sa/s?k=Delonghi+ECP35.31+espresso+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Delonghi+ECP35.31" },
+    "sage-bambino": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Bambino+SES450", noon: "https://www.noon.com/saudi-ar/search/?q=Breville+Bambino" },
+    "rancilio-silvia": { amazon: "https://www.amazon.sa/s?k=Rancilio+Silvia+V6+espresso+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Rancilio+Silvia" },
+    "profitec-go": { amazon: "https://www.amazon.sa/s?k=Profitec+GO+espresso+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Profitec+GO" },
+    "siemens-eq6": { amazon: "https://www.amazon.sa/s?k=Siemens+EQ.6+plus+s700+coffee+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Siemens+EQ6" },
+    "melitta-caffeo-solo": { amazon: "https://www.amazon.sa/s?k=Melitta+Caffeo+Solo+Barista+coffee+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Melitta+coffee+machine" },
+    "krups-evidence": { amazon: "https://www.amazon.sa/s?k=Krups+Evidence+automatic+espresso+machine", noon: "https://www.noon.com/saudi-ar/search/?q=Krups+Evidence" },
+    "korkmaz-kahvekolik": { amazon: "https://www.amazon.sa/s?k=Korkmaz+Kahvekolik+Turkish+coffee+maker", noon: "https://www.noon.com/saudi-ar/search/?q=Korkmaz+Kahvekolik" },
+    "thermal-drip-brewer": { amazon: "https://www.amazon.sa/s?k=Braun+PurAroma+7+thermal+carafe+coffee+maker", noon: "https://www.noon.com/saudi-ar/search/?q=صانعة+قهوة+ابريق+حراري" },
+    "df64-gen2": { amazon: "https://www.amazon.sa/s?k=DF64+Gen+2+coffee+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=DF64+grinder" },
+    "niche-zero": { amazon: "https://www.amazon.sa/s?k=Niche+Zero+conical+burr+coffee+grinder", noon: "https://www.noon.com/saudi-ar/search/?q=single+dose+coffee+grinder" },
+    "kalita-origami": { amazon: "https://www.amazon.sa/s?k=Origami+Dripper+Kalita+Wave+185", noon: "https://www.noon.com/saudi-ar/search/?q=قمع+ترشيح+اوريجامي+كاليتا" },
+    "chemex-french-press": { amazon: "https://www.amazon.sa/s?k=Chemex+6+cup+Bodum+Chambord+French+Press", noon: "https://www.noon.com/saudi-ar/search/?q=كيمكس+فرنش+برس" },
+    "matcha-whisk-kit": { amazon: "https://www.amazon.sa/s?k=Japanese+Matcha+whisk+set+ceremonial+grade+matcha", noon: "https://www.noon.com/saudi-ar/search/?q=طقم+تحضير+ماتشا+خفاقة" },
+    "fellow-atmos-canister": { amazon: "https://www.amazon.sa/s?k=Fellow+Atmos+Vacuum+Canister+Airscape+coffee", noon: "https://www.noon.com/saudi-ar/search/?q=علبة+حفظ+قهوة+مفرغة+من+الهواء" },
   }
 };
