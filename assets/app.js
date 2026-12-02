@@ -67,7 +67,36 @@ document.addEventListener("DOMContentLoaded", () => {
     else box.prepend(badge);
   });
 
-  // 2c. Instant Client-Side Filter for Guide & Machine Grids
+  // 1b. Native Light/Dark Theme Toggle
+  try {
+    const saved = localStorage.getItem("qahwa-theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+  const hdrInner = document.querySelector(".header-inner");
+  if (hdrInner && !document.getElementById("qahwa-theme-btn")) {
+    const tbtn = document.createElement("button");
+    tbtn.id = "qahwa-theme-btn";
+    tbtn.type = "button";
+    tbtn.className = "theme-btn";
+    tbtn.setAttribute("aria-label", "تبديل الوضع الليلي والنهاري");
+    const syncT = () => {
+      const dk = document.documentElement.getAttribute("data-theme") === "dark";
+      tbtn.textContent = dk ? "☀️" : "🌙";
+      tbtn.setAttribute("aria-pressed", String(dk));
+    };
+    syncT();
+    tbtn.addEventListener("click", () => {
+      const dk = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = dk ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("qahwa-theme", next); } catch (e) {}
+      syncT();
+    });
+    hdrInner.appendChild(tbtn);
+  }
+
+  // 2c. Instant Client-Side Filter for Guide & Machine Grids (skip homepage which has #article-search)
+  if (!document.getElementById("article-search")) {
   document.querySelectorAll(".articles-grid").forEach((grid) => {
     const cards = Array.from(grid.querySelectorAll(".article-card"));
     if (cards.length < 4) return;
@@ -89,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
       count.textContent = `${shown} من ${cards.length}`;
     });
   });
+  }
 
   // 3. Homepage Interactive Machine Finder
   const finderForm = document.getElementById("machine-finder-form");

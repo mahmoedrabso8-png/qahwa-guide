@@ -705,3 +705,67 @@ tr:nth-child(even) td { background: #fcfaf7; }
   .sticky-buy-actions .sb-noon { background: #feee00; color: #111; }
   body.has-sticky-buy { padding-bottom: 64px; }
 }
+:root[data-theme="dark"] {
+  --bg: #150e0b;
+  --surface: #211713;
+  --text: #f5ede6;
+  --muted: #bfa99a;
+  --border: #3a2a22;
+  --roast: #e5ad70;
+  --crema-dark: #e5ad70;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+:root[data-theme="dark"] .disclosure-bar,
+:root[data-theme="dark"] .calc-card,
+:root[data-theme="dark"] .eeat-box,
+:root[data-theme="dark"] .verdict-box,
+:root[data-theme="dark"] .who-for { background: #261b16; border-color: var(--border); color: var(--text); }
+:root[data-theme="dark"] .finder-card,
+:root[data-theme="dark"] .article-card,
+:root[data-theme="dark"] .silo-card,
+:root[data-theme="dark"] .product-box,
+:root[data-theme="dark"] .calc-stat,
+:root[data-theme="dark"] .acc-item,
+:root[data-theme="dark"] .pros,
+:root[data-theme="dark"] .cons { background: var(--surface); border-color: var(--border); color: var(--text); }
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select { background: #18100d !important; color: var(--text) !important; border-color: var(--border) !important; }
+:root[data-theme="dark"] .filter-btn:not(.btn-primary) { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }
+:root[data-theme="dark"] table th { background: #2b1d17; color: #f5ede6; }
+:root[data-theme="dark"] table td { border-color: var(--border); }
+.theme-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+  flex: none;
+}
+.theme-btn:hover { background: rgba(200,138,75,0.3); }
+.product-img-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
+  background: #faf4ec;
+  border: 1px solid var(--border);
+  padding: 8px;
+  object-fit: contain;
+  flex: none;
+}
+.load-more-wrap { text-align: center; margin: 26px 0 8px; }
+.buyer-checklist {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--crema);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 24px 0;
+}
+.buyer-checklist h2 { margin-top: 0; font-size: 1.18rem; }
+.buyer-checklist ul { margin: 10px 0 0; padding-inline-start: 20px; }
+.buyer-checklist li { margin-bottom: 6px; }
