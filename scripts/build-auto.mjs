@@ -93,9 +93,9 @@ const html = `<!DOCTYPE html>
       <ul class="nav-links">
         <li><a href="/">الرئيسية</a></li>
         <li><a href="/saudi-coffee-deals" class="active">عروض اليوم</a></li>
+        <li><a href="/coffee-ratio-calculator">حاسبة القهوة</a></li>
         <li><a href="/espresso-machines/">مكائن الإسبريسو</a></li>
         <li><a href="/automatic-machines/">الأوتوماتيكية</a></li>
-        <li><a href="/capsule-turkish/">الكبسولات والتركية</a></li>
         <li><a href="/comparisons/">المقارنات</a></li>
         <li><a href="/grinders-accessories/">المطاحن والأدوات</a></li>
       </ul>
@@ -112,6 +112,15 @@ const html = `<!DOCTYPE html>
         <h1>عروض وأسعار مكائن القهوة اليوم في السعودية (أمازون ونون)</h1>
         <p>مقارنة سريعة لأشهر ${machines.length} مكينة قهوة ومطحنة في السوق السعودي مصنفة حسب النوع والميزانية، مع روابط مباشرة للتحقق من السعر الفعلي والتوفر في أمازون السعودية ونون.</p>
       </div>
+      <section class="product-box" id="machine-compare" style="margin:18px 0 24px">
+        <h2 style="margin-top:0">⚔️ قارن بين أي مكينتين جنباً إلى جنب</h2>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:12px">اختر مكينتين من القائمة لمقارنة الفئة السعرية ومقاس البورتافلتر وأبرز المميزات وروابط الشراء المباشرة:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
+          <div><label for="cmp-a" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الأولى</label><select id="cmp-a" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit">${machines.map((m, i) => `<option value="${esc(m.id)}"${i === 1 ? ' selected' : ''}>${esc(m.name)} (${esc(m.priceRange)})</option>`).join('')}</select></div>
+          <div><label for="cmp-b" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الثانية</label><select id="cmp-b" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit">${machines.map((m, i) => `<option value="${esc(m.id)}"${i === 2 ? ' selected' : ''}>${esc(m.name)} (${esc(m.priceRange)})</option>`).join('')}</select></div>
+        </div>
+        <div id="cmp-out" style="overflow-x:auto"></div>
+      </section>
       <div id="deals-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px">
         <button type="button" class="btn btn-primary deal-flt" data-cat="all" style="padding:8px 14px;font-size:.88rem">الكل (${machines.length})</button>
         <button type="button" class="btn btn-outline deal-flt" data-cat="espresso" style="padding:8px 14px;font-size:.88rem">إسبريسو</button>
@@ -142,6 +151,24 @@ const html = `<!DOCTYPE html>
         boxes.forEach(function(el) { el.style.display = (c === "all" || el.getAttribute("data-cat") === c) ? "" : "none"; });
       });
     });
+    var MS = ${JSON.stringify(machines)};
+    var selA = document.getElementById("cmp-a"), selB = document.getElementById("cmp-b"), out = document.getElementById("cmp-out");
+    function escH(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+    function renderCmp(){
+      var a = MS.find(function(x){return x.id===selA.value;}) || MS[0];
+      var b = MS.find(function(x){return x.id===selB.value;}) || MS[1];
+      if(!a||!b||!out)return;
+      out.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:.93rem"><thead><tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">وجه المقارنة</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(a.name)+'</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(b.name)+'</th></tr></thead><tbody>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النوع</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.catAr)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.catAr)+'</td></tr>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النطاق السعري</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(a.priceRange)+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(b.priceRange)+'</strong></td></tr>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>البورتافلتر / النظام</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.portafilter)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.portafilter)+'</td></tr>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الميزة الأبرز</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.highlight)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.highlight)+'</td></tr>'
+        +'<tr><td style="padding:8px"><strong>الشراء والمراجعة</strong></td>'
+        +'<td style="padding:8px"><a target="_blank" rel="nofollow sponsored noopener" href="'+escH(a.amazon)+'" class="btn btn-amazon" style="padding:6px 10px;font-size:.82rem;margin:2px">أمازون</a> <a target="_blank" rel="nofollow sponsored noopener" href="'+escH(a.noon)+'" class="btn btn-noon" style="padding:6px 10px;font-size:.82rem;margin:2px">نون</a> <a href="'+escH(a.guide)+'" style="font-size:.84rem">المراجعة</a></td>'
+        +'<td style="padding:8px"><a target="_blank" rel="nofollow sponsored noopener" href="'+escH(b.amazon)+'" class="btn btn-amazon" style="padding:6px 10px;font-size:.82rem;margin:2px">أمازون</a> <a target="_blank" rel="nofollow sponsored noopener" href="'+escH(b.noon)+'" class="btn btn-noon" style="padding:6px 10px;font-size:.82rem;margin:2px">نون</a> <a href="'+escH(b.guide)+'" style="font-size:.84rem">المراجعة</a></td></tr>'
+        +'</tbody></table>';
+    }
+    if(selA && selB){ selA.addEventListener("change", renderCmp); selB.addEventListener("change", renderCmp); renderCmp(); }
   });
   </script>
   <script src="/assets/affiliate-config.js"></script>
@@ -152,11 +179,34 @@ const html = `<!DOCTYPE html>
 
 fs.writeFileSync('saudi-coffee-deals.html', html, 'utf8');
 
-// Ensure sitemap.xml includes /saudi-coffee-deals
+// Ensure sitemap.xml includes /saudi-coffee-deals and /coffee-ratio-calculator
 let sm = fs.readFileSync('sitemap.xml', 'utf8');
-const dealsLoc = 'https://qahwa.maelumatii.com/saudi-coffee-deals';
-if (!sm.includes(dealsLoc)) {
-  sm = sm.replace('</urlset>', `  <url><loc>${dealsLoc}</loc><lastmod>${todayIso}</lastmod><priority>0.9</priority></url>\n</urlset>`);
-  fs.writeFileSync('sitemap.xml', sm, 'utf8');
+for (const loc of ['https://qahwa.maelumatii.com/saudi-coffee-deals', 'https://qahwa.maelumatii.com/coffee-ratio-calculator']) {
+  if (!sm.includes(loc)) {
+    sm = sm.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>${todayIso}</lastmod><priority>0.9</priority></url>\n</urlset>`);
+  }
 }
-console.log(`Generated saudi-coffee-deals.html (${machines.length} machines, updated ${todayIso})`);
+fs.writeFileSync('sitemap.xml', sm, 'utf8');
+
+// Emit RSS 2.0 feed.xml for qahwa.maelumatii.com
+const xEsc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const feedItems = [
+  {
+    title: `عروض وأسعار مكائن القهوة اليوم في السعودية (${todayAr})`,
+    link: 'https://qahwa.maelumatii.com/saudi-coffee-deals',
+    desc: `مقارنة وأسعار أشهر ${machines.length} مكينة قهوة ومطحنة في أمازون السعودية ونون مع أداة مقارنة فورية.`,
+  },
+  {
+    title: 'حاسبة توفير القهوة المنزلية ونسب تحضير الإسبريسو وV60',
+    link: 'https://qahwa.maelumatii.com/coffee-ratio-calculator',
+    desc: 'احسب كم توفر سنوياً مقارنة بالكافيهات + معيار البن والماء الدقيق للإسبريسو والتقطير والقهوة التركية والسعودية.',
+  },
+  ...machines.map((m) => ({
+    title: `${m.name} (${m.priceRange}) — ${m.catAr}`,
+    link: 'https://qahwa.maelumatii.com' + m.guide,
+    desc: `${m.highlight} · النظام/المقاس: ${m.portafilter}.`,
+  })),
+];
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>دليل القهوة الخليجي — عروض ومراجعات مكائن القهوة في السعودية</title>\n<link>https://qahwa.maelumatii.com/</link>\n<atom:link href="https://qahwa.maelumatii.com/feed.xml" rel="self" type="application/rss+xml"/>\n<description>أحدث عروض ومراجعات ومقارنات مكائن القهوة والمطاحن وأدوات الباريستا في السعودية والخليج.</description>\n<language>ar</language>\n<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${feedItems.map((it) => `<item><title>${xEsc(it.title)}</title><link>${xEsc(it.link)}</link><guid isPermaLink="true">${xEsc(it.link)}</guid><pubDate>${new Date().toUTCString()}</pubDate><description>${xEsc(it.desc)}</description></item>`).join('\n')}\n</channel>\n</rss>\n`;
+fs.writeFileSync('feed.xml', rssXml, 'utf8');
+console.log(`Generated saudi-coffee-deals.html + feed.xml (${machines.length} machines, updated ${todayIso})`);
