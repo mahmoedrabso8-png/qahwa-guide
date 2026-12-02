@@ -277,6 +277,9 @@ for (const loc of [
   'https://qahwa.maelumatii.com/uae-coffee-deals',
   'https://qahwa.maelumatii.com/egypt-coffee-deals',
   'https://qahwa.maelumatii.com/coffee-ratio-calculator',
+  'https://qahwa.maelumatii.com/espresso-machines/best-coffee-machines-egypt-2026',
+  'https://qahwa.maelumatii.com/espresso-machines/best-espresso-machines-uae-2026',
+  'https://qahwa.maelumatii.com/grinders-accessories/specialty-coffee-beans-guide-gulf-egypt',
 ]) {
   if (!sm.includes(loc)) {
     sm = sm.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>${todayIso}</lastmod><priority>0.9</priority></url>\n</urlset>`);
@@ -306,6 +309,21 @@ const feedItems = [
     title: 'حاسبة توفير القهوة المنزلية ونسب تحضير الإسبريسو وV60',
     link: 'https://qahwa.maelumatii.com/coffee-ratio-calculator',
     desc: 'احسب كم توفر سنوياً مقارنة بالكافيهات في السعودية والإمارات ومصر + معيار البن والماء الدقيق.',
+  },
+  {
+    title: 'أفضل مكائن القهوة والإسبريسو في مصر 2026 حسب الميزانية',
+    link: 'https://qahwa.maelumatii.com/espresso-machines/best-coffee-machines-egypt-2026',
+    desc: 'مقارنة أفضل مكائن القهوة والإسبريسو المتوفرة على أمازون مصر ونون بالجنيه المصري.',
+  },
+  {
+    title: 'أفضل مكائن الإسبريسو والقهوة المنزلية في الإمارات 2026',
+    link: 'https://qahwa.maelumatii.com/espresso-machines/best-espresso-machines-uae-2026',
+    desc: 'دليل اختيار مكائن الإسبريسو والأوتوماتيكية في الإمارات بالدرهم عبر أمازون الإمارات ونون.',
+  },
+  {
+    title: 'دليل اختيار حبوب القهوة المختصة والمحامص في السعودية والإمارات ومصر',
+    link: 'https://qahwa.maelumatii.com/grinders-accessories/specialty-coffee-beans-guide-gulf-egypt',
+    desc: 'كيف تقرأ كيس القهوة المختصة وتختار الحبوب المناسبة للإسبريسو وV60.',
   },
   ...machines.map((m) => ({
     title: `${m.name} (${m.priceRange}) — ${m.catAr}`,
