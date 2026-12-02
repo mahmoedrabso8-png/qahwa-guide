@@ -3,7 +3,17 @@
  * عدّل AMAZON_TAG و NOON_UTM هنا مرة واحدة لتحديث جميع أزرار الشراء في كامل الموقع تلقائياً.
  */
 window.AFFILIATE_CONFIG = {
-  AMAZON_TAG: "zezo0b8-21", // amazon.sa Associates tag
+  AMAZON_TAG: "zezo0b8-21", // amazon.sa Associates tag (default)
+  AMAZON_TAGS: {
+    sa: "zezo0b8-21", // amazon.sa
+    ae: "zezo090-21", // amazon.ae
+    eg: "zezo008-21"  // amazon.eg
+  },
+  COUNTRIES: {
+    sa: { ar: "السعودية", short: "السعودية", amzHost: "www.amazon.sa", amzLabel: "أمازون السعودية", noonPath: "saudi-ar", noonLabel: "نون السعودية", sym: "ر.س", deals: "/saudi-coffee-deals" },
+    ae: { ar: "الإمارات", short: "الإمارات", amzHost: "www.amazon.ae", amzLabel: "أمازون الإمارات", noonPath: "uae-ar", noonLabel: "نون الإمارات", sym: "د.إ", deals: "/uae-coffee-deals" },
+    eg: { ar: "مصر", short: "مصر", amzHost: "www.amazon.eg", amzLabel: "أمازون مصر", noonPath: "egypt-ar", noonLabel: "نون مصر", sym: "ج.م", deals: "/egypt-coffee-deals" }
+  },
   NOON_UTM: "", // Noon short links (PRJ668480) used as is; plain search links get no tracking
 
   products: {

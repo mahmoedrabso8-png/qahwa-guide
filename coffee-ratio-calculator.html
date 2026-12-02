@@ -60,13 +60,14 @@
       </div>
 
       <section class="product-box" id="savings-calc">
-        <h2>1. حاسبة توفير القهوة المنزلية مقابل الكافيهات (بالريال السعودي)</h2>
-        <p style="color:var(--muted);margin-bottom:14px">أدخل عدد أكوابك اليومية وسعر الكافيه المعتاد وميزانية المكينة لتحسب التوفير السنوي وفترة استرداد قيمة المكينة:</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <h2>1. حاسبة توفير القهوة المنزلية مقابل الكافيهات (<span id="sv-cur-title">بالريال السعودي</span>)</h2>
+        <p style="color:var(--muted);margin-bottom:14px">اختر دولتك وأدخل عدد أكوابك اليومية وسعر الكافيه المعتاد وميزانية المكينة لتحسب التوفير السنوي وفترة استرداد قيمة المكينة:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+          <div class="form-group"><label for="sv-cc">الدولة / العملة</label><select id="sv-cc" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit"><option value="sa">السعودية (ر.س)</option><option value="ae">الإمارات (د.إ)</option><option value="eg">مصر (ج.م)</option></select></div>
           <div class="form-group"><label for="sv-cups">عدد الأكواب يومياً</label><input id="sv-cups" type="number" min="1" max="15" value="2" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
-          <div class="form-group"><label for="sv-cafe">متوسط سعر الكوب في الكافيه (ر.س)</label><input id="sv-cafe" type="number" min="5" max="60" value="18" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
-          <div class="form-group"><label for="sv-home">تكلفة الكوب المنزلي (بن + حليب، ر.س)</label><input id="sv-home" type="number" min="1" max="20" step="0.5" value="3.5" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
-          <div class="form-group"><label for="sv-mach">سعر المكينة المستهدفة (ر.س)</label><input id="sv-mach" type="number" min="150" max="15000" step="50" value="950" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
+          <div class="form-group"><label for="sv-cafe">متوسط سعر الكوب في الكافيه (<span class="sv-sym">ر.س</span>)</label><input id="sv-cafe" type="number" min="5" max="500" value="18" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
+          <div class="form-group"><label for="sv-home">تكلفة الكوب المنزلي (بن + حليب، <span class="sv-sym">ر.س</span>)</label><input id="sv-home" type="number" min="1" max="200" step="0.5" value="3.5" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
+          <div class="form-group"><label for="sv-mach">سعر المكينة المستهدفة (<span class="sv-sym">ر.س</span>)</label><input id="sv-mach" type="number" min="150" max="200000" step="50" value="950" style="width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;font:inherit" /></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px">
           <div style="padding:14px;border-radius:12px;border:1px solid var(--border,#e5dfd7);text-align:center"><div style="font-size:.85rem;color:var(--muted)">توفيرك السنوي الصافي</div><div id="sv-yr" style="font-size:1.55rem;font-weight:800;color:var(--accent,#c2782e);margin-top:4px">—</div></div>
@@ -75,8 +76,9 @@
         </div>
         <p id="sv-note" style="margin-top:12px;font-size:.93rem;color:var(--muted)"></p>
         <div class="cta-row" style="margin-top:12px">
-          <a href="/saudi-coffee-deals" class="btn btn-primary">قارن أفضل 15 مكينة في السعودية ←</a>
-          <a href="/espresso-machines/best-under-1000-sar" class="btn btn-outline">أفضل مكائن بحدود 1000 ريال</a>
+          <a id="sv-deals-cta" href="/saudi-coffee-deals" class="btn btn-primary">قارن أفضل 15 مكينة في السعودية ←</a>
+          <a href="/uae-coffee-deals" class="btn btn-outline">عروض الإمارات</a>
+          <a href="/egypt-coffee-deals" class="btn btn-outline">عروض مصر</a>
         </div>
       </section>
 
@@ -127,8 +129,29 @@
 
   <script>
   (function(){
+    var PRESETS = {
+      sa: { title: 'بالريال السعودي', sym: 'ر.س', cafe: 18, home: 3.5, mach: 950, cta: 'قارن أفضل 15 مكينة في السعودية ←', href: '/saudi-coffee-deals' },
+      ae: { title: 'بالدرهم الإماراتي', sym: 'د.إ', cafe: 18, home: 3.5, mach: 900, cta: 'قارن أفضل 15 مكينة في الإمارات ←', href: '/uae-coffee-deals' },
+      eg: { title: 'بالجنيه المصري', sym: 'ج.م', cafe: 85, home: 18, mach: 9500, cta: 'قارن أفضل 15 مكينة في مصر ←', href: '/egypt-coffee-deals' }
+    };
+    var ccSel = document.getElementById('sv-cc');
     function f0(x){return Math.round(x).toLocaleString('en-US');}
+    function applyCC(cc, resetNums){
+      var p = PRESETS[cc] || PRESETS.sa;
+      if (ccSel.value !== cc) ccSel.value = cc;
+      document.getElementById('sv-cur-title').textContent = p.title;
+      document.querySelectorAll('.sv-sym').forEach(function(el){ el.textContent = p.sym; });
+      var cta = document.getElementById('sv-deals-cta');
+      if (cta) { cta.textContent = p.cta; cta.href = p.href; }
+      if (resetNums) {
+        document.getElementById('sv-cafe').value = p.cafe;
+        document.getElementById('sv-home').value = p.home;
+        document.getElementById('sv-mach').value = p.mach;
+      }
+      calcSavings();
+    }
     function calcSavings(){
+      var p = PRESETS[ccSel.value] || PRESETS.sa;
       var cups=Math.max(1,parseFloat(document.getElementById('sv-cups').value)||1);
       var cafe=Math.max(0,parseFloat(document.getElementById('sv-cafe').value)||0);
       var home=Math.max(0,parseFloat(document.getElementById('sv-home').value)||0);
@@ -137,15 +160,27 @@
       var moSave=dailySave*30, yrSave=dailySave*365;
       var netYr=yrSave-mach;
       var daysPay=dailySave>0?Math.ceil(mach/dailySave):0;
-      document.getElementById('sv-yr').textContent=f0(yrSave)+' ر.س';
-      document.getElementById('sv-mo').textContent=f0(moSave)+' ر.س';
+      document.getElementById('sv-yr').textContent=f0(yrSave)+' '+p.sym;
+      document.getElementById('sv-mo').textContent=f0(moSave)+' '+p.sym;
       document.getElementById('sv-pay').textContent=daysPay<=0?'—':(daysPay<60?(daysPay+' يوماً'):((daysPay/30).toFixed(1)+' شهر'));
-      document.getElementById('sv-note').textContent='صرفك السنوي في الكافيهات: '+f0(cafe*cups*365)+' ر.س مقابل '+f0(home*cups*365)+' ر.س في البيت — بعد خصم ثمن المكينة ('+f0(mach)+' ر.س) يبقى لك صافي توفير '+f0(Math.max(0,netYr))+' ر.س في السنة الأولى فقط!';
+      document.getElementById('sv-note').textContent='صرفك السنوي في الكافيهات: '+f0(cafe*cups*365)+' '+p.sym+' مقابل '+f0(home*cups*365)+' '+p.sym+' في البيت — بعد خصم ثمن المكينة ('+f0(mach)+' '+p.sym+') يبقى لك صافي توفير '+f0(Math.max(0,netYr))+' '+p.sym+' في السنة الأولى فقط!';
     }
+    ccSel.addEventListener('change', function(){
+      applyCC(ccSel.value, true);
+      if (window.__setQahwaCountry) window.__setQahwaCountry(ccSel.value, true);
+    });
+    window.addEventListener('qahwa:countrychange', function(e){
+      var c = e && e.detail && e.detail.cc;
+      if (c && PRESETS[c] && ccSel.value !== c) applyCC(c, true);
+    });
     ['sv-cups','sv-cafe','sv-home','sv-mach'].forEach(function(id){
       document.getElementById(id).addEventListener('input',calcSavings);
     });
-    calcSavings();
+    try {
+      var saved = localStorage.getItem('qahwa-cc');
+      if (saved && PRESETS[saved]) applyCC(saved, true);
+      else calcSavings();
+    } catch (e) { calcSavings(); }
 
     var sel=document.getElementById('rt-method'), doseEl=document.getElementById('rt-dose'), custEl=document.getElementById('rt-custom');
     function onMethod(){

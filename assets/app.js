@@ -8,33 +8,87 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Bind Affiliate Links from affiliate-config.js
+  // 2. Country Switcher (SA / AE / EG) + Bind Affiliate Links across all pages
   const cfg = window.AFFILIATE_CONFIG;
-  if (cfg) {
-    document.querySelectorAll("a[data-product][data-store]").forEach((el) => {
-      const pid = el.getAttribute("data-product");
-      const store = el.getAttribute("data-store");
-      const item = cfg.products[pid];
-      if (!item) return;
+  const COUNTRIES = (cfg && cfg.COUNTRIES) || {
+    sa: { ar: "السعودية", short: "السعودية", amzHost: "www.amazon.sa", amzLabel: "أمازون السعودية", noonPath: "saudi-ar", noonLabel: "نون السعودية", sym: "ر.س", deals: "/saudi-coffee-deals" },
+    ae: { ar: "الإمارات", short: "الإمارات", amzHost: "www.amazon.ae", amzLabel: "أمازون الإمارات", noonPath: "uae-ar", noonLabel: "نون الإمارات", sym: "د.إ", deals: "/uae-coffee-deals" },
+    eg: { ar: "مصر", short: "مصر", amzHost: "www.amazon.eg", amzLabel: "أمازون مصر", noonPath: "egypt-ar", noonLabel: "نون مصر", sym: "ج.م", deals: "/egypt-coffee-deals" }
+  };
+  const validCC = (c) => (c && COUNTRIES[c] ? c : null);
+  const urlCC = (() => { try { return validCC(new URLSearchParams(location.search).get("c")); } catch (e) { return null; } })();
+  const bodyCC = validCC(document.body.getAttribute("data-cc"));
+  const savedCC = (() => { try { return validCC(localStorage.getItem("qahwa-cc")); } catch (e) { return null; } })();
+  let activeCC = urlCC || bodyCC || savedCC || "sa";
+  window.__QAHWA_CC = activeCC;
 
-      let url = item[store];
-      if (store === "amazon" && item.asin && !url) {
-        url = `https://www.amazon.sa/dp/${encodeURIComponent(item.asin)}`;
-      }
-      if (!url) return;
-
-      if (store === "amazon" && cfg.AMAZON_TAG && !url.includes("tag=")) {
-        const sep = url.includes("?") ? "&" : "?";
-        url = `${url}${sep}tag=${encodeURIComponent(cfg.AMAZON_TAG)}`;
-      } else if (store === "noon" && cfg.NOON_UTM && !url.includes("utm_source=")) {
-        const sep = url.includes("?") ? "&" : "?";
-        url = `${url}${sep}${cfg.NOON_UTM}`;
-      }
-      el.href = url;
-      el.target = "_blank";
-      el.rel = "nofollow sponsored noopener";
-    });
+  function queryFromUrl(u, fallback) {
+    try {
+      const parsed = new URL(u);
+      return parsed.searchParams.get("k") || parsed.searchParams.get("q") || fallback;
+    } catch (e) { return fallback; }
   }
+
+  function applyCountryLinks(cc) {
+    activeCC = validCC(cc) || "sa";
+    window.__QAHWA_CC = activeCC;
+    const info = COUNTRIES[activeCC];
+    const tag = (cfg && cfg.AMAZON_TAGS && cfg.AMAZON_TAGS[activeCC]) || (cfg && cfg.AMAZON_TAG) || "zezo0b8-21";
+
+    if (cfg) {
+      document.querySelectorAll("a[data-product][data-store]").forEach((el) => {
+        const pid = el.getAttribute("data-product");
+        const store = el.getAttribute("data-store");
+        const item = cfg.products[pid];
+        if (!item) return;
+
+        let url = item[store];
+        if (store === "amazon") {
+          if (item.asin && !url) url = `https://${info.amzHost}/dp/${encodeURIComponent(item.asin)}`;
+          if (!url) return;
+          try {
+            const u = new URL(url);
+            u.hostname = info.amzHost;
+            u.searchParams.set("tag", tag);
+            url = u.toString();
+          } catch (e) {
+            if (!url.includes("tag=")) url += (url.includes("?") ? "&" : "?") + "tag=" + encodeURIComponent(tag);
+          }
+          if (!el.dataset.origLabel) el.dataset.origLabel = el.textContent.trim();
+          el.textContent = el.dataset.origLabel.replace(/أمازون(\s+(السعودية|الإمارات|مصر))?/g, info.amzLabel);
+        } else if (store === "noon") {
+          if (activeCC === "sa") {
+            if (!url) return;
+            if (cfg.NOON_UTM && !url.includes("utm_source=")) {
+              url += (url.includes("?") ? "&" : "?") + cfg.NOON_UTM;
+            }
+          } else {
+            const q = queryFromUrl(item.amazon || item.noon || "", pid.replace(/-/g, " "));
+            url = `https://www.noon.com/${info.noonPath}/search/?q=${encodeURIComponent(q)}`;
+          }
+          if (!el.dataset.origLabel) el.dataset.origLabel = el.textContent.trim();
+          el.textContent = el.dataset.origLabel.replace(/نون(\s+(السعودية|الإمارات|مصر))?/g, info.noonLabel);
+        }
+        el.href = url;
+        el.target = "_blank";
+        el.rel = "nofollow sponsored noopener";
+      });
+    }
+
+    document.querySelectorAll(".country-sw button[data-cc]").forEach((b) => {
+      const on = b.getAttribute("data-cc") === activeCC;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    window.dispatchEvent(new CustomEvent("qahwa:countrychange", { detail: { cc: activeCC, info } }));
+  }
+
+  window.__setQahwaCountry = (cc, persist = true) => {
+    const c = validCC(cc) || "sa";
+    if (persist) { try { localStorage.setItem("qahwa-cc", c); } catch (e) {} }
+    applyCountryLinks(c);
+  };
+  applyCountryLinks(activeCC);
 
   // 2b. Inline SVG Category Visuals for Product Boxes (0 external requests, 0 CLS)
   const SVG_ICONS = {
@@ -74,6 +128,25 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (e) {}
   const hdrInner = document.querySelector(".header-inner");
   if (hdrInner && !document.getElementById("qahwa-theme-btn")) {
+    const tools = document.createElement("div");
+    tools.className = "hdr-tools";
+
+    const csw = document.createElement("div");
+    csw.className = "country-sw";
+    csw.setAttribute("role", "group");
+    csw.setAttribute("aria-label", "اختيار الدولة والمتجر");
+    [["sa", "السعودية"], ["ae", "الإمارات"], ["eg", "مصر"]].forEach(([code, label]) => {
+      const cb = document.createElement("button");
+      cb.type = "button";
+      cb.setAttribute("data-cc", code);
+      cb.textContent = label;
+      cb.classList.toggle("on", code === activeCC);
+      cb.setAttribute("aria-pressed", String(code === activeCC));
+      cb.addEventListener("click", () => window.__setQahwaCountry(code, true));
+      csw.appendChild(cb);
+    });
+    tools.appendChild(csw);
+
     const tbtn = document.createElement("button");
     tbtn.id = "qahwa-theme-btn";
     tbtn.type = "button";
@@ -92,7 +165,8 @@ document.addEventListener("DOMContentLoaded", () => {
       try { localStorage.setItem("qahwa-theme", next); } catch (e) {}
       syncT();
     });
-    hdrInner.appendChild(tbtn);
+    tools.appendChild(tbtn);
+    hdrInner.appendChild(tools);
   }
 
   // 2c. Instant Client-Side Filter for Guide & Machine Grids (skip homepage which has #article-search)

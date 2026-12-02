@@ -747,6 +747,58 @@ tr:nth-child(even) td { background: #fcfaf7; }
   flex: none;
 }
 .theme-btn:hover { background: rgba(200,138,75,0.3); }
+.hdr-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.country-sw {
+  display: inline-flex;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.country-sw button {
+  background: transparent;
+  border: 0;
+  color: #f3e5d8;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .15s;
+}
+.country-sw button:hover { background: rgba(255,255,255,0.14); }
+.country-sw button.on { background: var(--crema); color: #1e100a; }
+.country-hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.country-hub-bar a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.country-hub-bar a.active {
+  background: var(--crema);
+  border-color: var(--crema);
+  color: #1e100a;
+}
+@media (max-width: 640px) {
+  .country-sw button { padding: 4px 6px; font-size: 0.72rem; }
+}
 .product-img-thumb {
   width: 78px;
   height: 78px;
