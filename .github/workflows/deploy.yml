@@ -19,3 +19,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy . --project-name=qahwa-guide --branch=main
+      - name: Notify IndexNow
+        run: node scripts/indexnow.mjs qahwa.maelumatii.com sitemap.xml || true

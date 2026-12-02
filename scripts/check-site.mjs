@@ -13,7 +13,7 @@ const files = walk('.');
 const htmls = files.filter((f) => f.endsWith('.html'));
 const errors = [];
 
-for (const file of ['ads.txt', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'assets/affiliate-config.js', 'assets/app.js', 'assets/style.css']) {
+for (const file of ['ads.txt', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.json', 'sw.js', 'e4a9f2c8b1d047e6a3c58f12d9e7b401.txt', 'assets/affiliate-config.js', 'assets/app.js', 'assets/style.css']) {
   if (!fs.existsSync(file)) errors.push(`Missing required file: ${file}`);
 }
 if (fs.existsSync('llms.txt') && !fs.readFileSync('llms.txt', 'utf8').includes('qahwa.maelumatii.com')) {
@@ -31,6 +31,14 @@ for (const f of htmls) {
       ldCount++;
     } catch (e) {
       errors.push(`Invalid JSON-LD in ${f}: ${e.message}`);
+    }
+  }
+  for (const m of h.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    if (m[0].includes('application/ld+json') || !m[1].trim()) continue;
+    try {
+      new Function(m[1]);
+    } catch (e) {
+      errors.push(`Invalid inline JS in ${f}: ${e.message}`);
     }
   }
   for (const m of h.matchAll(/(?:href|src)="(\/(?:assets|images|img)[^"#?]*|\/favicon\.[^"#?]*|\/og-[^"#?]*)"/g)) {

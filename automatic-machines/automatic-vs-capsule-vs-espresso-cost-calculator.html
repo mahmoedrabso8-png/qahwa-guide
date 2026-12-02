@@ -29,7 +29,9 @@
   <meta name="twitter:image" content="https://qahwa.maelumatii.com/assets/og-image.png" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "كيف تحسب تكلفة القهوة: الكافيه ضد الكبسولات ضد المكينة الأوتوماتيكية", "description": "طريقة حساب تكلفة الكوب سنوياً بين الكافيه والكبسولات والمكينة الأوتوماتيكية، بالأرقام التي تدخلها أنت.", "inLanguage": "ar", "dateModified": "2026-11-30", "mainEntityOfPage": "https://qahwa.maelumatii.com/automatic-machines/automatic-vs-capsule-vs-espresso-cost-calculator", "image": "https://qahwa.maelumatii.com/assets/og-image.png", "author": {"@type": "Organization", "name": "دليل القهوة الخليجي", "url": "https://qahwa.maelumatii.com/"}, "publisher": {"@type": "Organization", "name": "دليل القهوة الخليجي", "url": "https://qahwa.maelumatii.com/", "logo": {"@type": "ImageObject", "url": "https://qahwa.maelumatii.com/assets/og-image.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://qahwa.maelumatii.com/"}, {"@type": "ListItem", "position": 2, "name": "المكائن الأوتوماتيكية", "item": "https://qahwa.maelumatii.com/automatic-machines/"}, {"@type": "ListItem", "position": 3, "name": "كيف تحسب تكلفة القهوة: الكافيه ضد الكبسولات ضد المكينة الأوتوماتيكية", "item": "https://qahwa.maelumatii.com/automatic-machines/automatic-vs-capsule-vs-espresso-cost-calculator"}]}</script>
-  <!--/seo-->
+    <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2c1810" />
+<!--/seo-->
 </head>
 <body>
   <header class="site-header">
@@ -67,8 +69,27 @@
     <div class="verdict-box"><strong>الخلاصة السريعة:</strong> التكلفة السنوية = عدد الأكواب في اليوم × سعر الكوب × 365. للمكينة أضف سعرها موزعاً على سنوات الاستخدام، ثم تكلفة البن أو الكبسولات والصيانة وأقراص التنظيف.</div>
   </div>
   <div class="article-body">
-    <h2>المعادلات</h2>
-    <ul><li>الكافيه: سعر الكوب × عدد الأكواب × 365.</li><li>الكبسولات: سعر الكبسولة × عدد الأكواب × 365 + سعر المكينة ÷ سنوات الاستخدام.</li><li>الأوتوماتيكية: (سعر كيلو البن ÷ عدد الأكواب في الكيلو) × الأكواب × 365 + سعر المكينة ÷ السنوات + التنظيف.</li></ul>
+    <section class="calc-card" id="qahwaCostCalc" aria-label="حاسبة توفير القهوة التفاعلية">
+      <h2>احسب كم توفر عند التحضير في البيت (تفاعلي)</h2>
+      <div class="calc-grid">
+        <label>العملة <select id="qcCur"><option value="SAR" data-cafe="18" data-cap="2.8" data-bean="110" data-mach="1800">ريال سعودي (ر.س)</option><option value="AED" data-cafe="20" data-cap="2.9" data-bean="115" data-mach="1850">درهم إماراتي (د.إ)</option><option value="KWD" data-cafe="1.6" data-cap="0.25" data-bean="9" data-mach="150">دينار كويتي (د.ك)</option><option value="EGP" data-cafe="95" data-cap="22" data-bean="900" data-mach="18000">جنيه مصري (ج.م)</option></select></label>
+        <label>عدد الأكواب يومياً <input id="qcCups" type="number" min="1" max="20" step="1" value="2"></label>
+        <label>سعر كوب الكافيه <input id="qcCafe" type="number" min="0" step="0.5" value="18"></label>
+        <label>سعر الكبسولة الواحدة <input id="qcCap" type="number" min="0" step="0.1" value="2.8"></label>
+        <label>سعر كيلو حبوب القهوة المختصة <input id="qcBean" type="number" min="0" step="5" value="110"></label>
+        <label>سعر المكينة المنزلية المستهدفة <input id="qcMach" type="number" min="0" step="50" value="1800"></label>
+        <label>سنوات استخدام المكينة <input id="qcYrs" type="number" min="1" max="10" step="1" value="4"></label>
+        <label>إضافات الحليب والتنظيف للكوب <input id="qcMilk" type="number" min="0" step="0.2" value="1.2"></label>
+      </div>
+      <div class="calc-results">
+        <div class="calc-stat"><span>الكافيه سنوياً</span><strong id="qcOutCafe">—</strong></div>
+        <div class="calc-stat"><span>الكبسولات سنوياً</span><strong id="qcOutCap">—</strong></div>
+        <div class="calc-stat highlight"><span>المكينة الأوتوماتيكية/الإسبريسو سنوياً</span><strong id="qcOutHome">—</strong></div>
+      </div>
+      <div class="verdict-box" id="qcVerdict" style="margin-top:14px">أدخل أرقامك لمعرفة قيمة التوفير السنوي وفترة استرداد سعر المكينة.</div>
+    </section>
+    <h2>المعادلات المستخدمة</h2>
+    <ul><li>الكافيه: سعر الكوب × عدد الأكواب × 365.</li><li>الكبسولات: (سعر الكبسولة + الحليب) × عدد الأكواب × 365 + (سعر المكينة ÷ سنوات الاستخدام).</li><li>المكينة الأوتوماتيكية/الإسبريسو: ((سعر كيلو البن ÷ 65 كوباً) + الحليب) × الأكواب × 365 + (سعر المكينة ÷ السنوات).</li></ul>
     <h2>نصائح</h2>
     <p>اجمع سعر المكينة والفلاتر والتنظيف. واحسب تكلفتك أنت لا متوسطات عامة. ثم قارن الراحة والجودة.</p>
     <div class="pros-cons">
@@ -85,6 +106,43 @@
     <div class="related-box"><h3>مقالات مرتبطة قد تهمك:</h3><ul><li><a href="/capsule-turkish/cheapest-capsule-machines-saudi">مكائن كبسولات اقتصادية</a></li><li><a href="/automatic-machines/best-automatic-machines">أفضل المكائن الأوتوماتيكية</a></li></ul></div>
   </div>
 </div>
+<script>
+(function(){
+  var cEl=document.getElementById('qcCur');if(!cEl)return;
+  var ids=['qcCups','qcCafe','qcCap','qcBean','qcMach','qcYrs','qcMilk'];
+  cEl.addEventListener('change',function(){
+    var opt=cEl.options[cEl.selectedIndex];
+    document.getElementById('qcCafe').value=opt.getAttribute('data-cafe');
+    document.getElementById('qcCap').value=opt.getAttribute('data-cap');
+    document.getElementById('qcBean').value=opt.getAttribute('data-bean');
+    document.getElementById('qcMach').value=opt.getAttribute('data-mach');
+    calc();
+  });
+  function v(id){return parseFloat(document.getElementById(id).value)||0;}
+  function f(n){return Math.round(n).toLocaleString('en-US')+' '+cEl.value;}
+  function calc(){
+    var cups=Math.max(1,v('qcCups')),cafe=v('qcCafe'),cap=v('qcCap'),bean=v('qcBean'),mach=v('qcMach'),yrs=Math.max(1,v('qcYrs')),milk=v('qcMilk');
+    var cafeYr=cups*cafe*365;
+    var capYr=(cap+milk)*cups*365+(mach*0.35/yrs);
+    var beanPerCup=bean/65;
+    var homeYr=(beanPerCup+milk)*cups*365+(mach/yrs);
+    var saveYr=cafeYr-homeYr;
+    var dailySave=Math.max(0.01,(cafe-(beanPerCup+milk))*cups);
+    var paybackMonths=mach>0?Math.ceil((mach/dailySave)/30):0;
+    document.getElementById('qcOutCafe').textContent=f(cafeYr);
+    document.getElementById('qcOutCap').textContent=f(capYr);
+    document.getElementById('qcOutHome').textContent=f(homeYr);
+    var vBox=document.getElementById('qcVerdict');
+    if(saveYr>0){
+      vBox.innerHTML='<strong>النتيجة:</strong> التحضير المنزلي يوفّر لك تقريباً <strong>'+f(saveYr)+' سنوياً</strong> مقارنة بالكافيه، وتسترد قيمة المكينة خلال نحو <strong>'+paybackMonths+' شهر</strong>.';
+    } else {
+      vBox.innerHTML='<strong>النتيجة:</strong> عند استهلاك منخفض أو سعر مكينة مرتفع جداً، قد تكون مكائن الكبسولات أو الإسبريسو الاقتصادية تحت 500 ريال أوفر لك.';
+    }
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+})();
+</script>
   </main>
 
   <footer class="site-footer">

@@ -166,4 +166,48 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     mainEl.appendChild(box);
   }
+
+  // 5. Sticky Mobile Buy Bar (preserves verified Amazon/Noon affiliate links)
+  const firstAmz = document.querySelector(".product-box a[data-product][data-store='amazon'], .cta-row a[data-store='amazon']");
+  const firstNoon = document.querySelector(".product-box a[data-product][data-store='noon'], .cta-row a[data-store='noon']");
+  if (firstAmz || firstNoon) {
+    const pTitle = ((firstAmz || firstNoon).closest(".product-box")?.querySelector("h3, h2")?.textContent || document.querySelector("h1")?.textContent || "").trim();
+    const bar = document.createElement("div");
+    bar.className = "sticky-buy";
+    const acts = document.createElement("div");
+    acts.className = "sticky-buy-actions";
+    if (firstAmz && firstAmz.href) {
+      const a = document.createElement("a");
+      a.className = "sb-amz";
+      a.href = firstAmz.href;
+      a.target = "_blank";
+      a.rel = "nofollow sponsored noopener";
+      a.textContent = "أمازون";
+      acts.appendChild(a);
+    }
+    if (firstNoon && firstNoon.href) {
+      const n = document.createElement("a");
+      n.className = "sb-noon";
+      n.href = firstNoon.href;
+      n.target = "_blank";
+      n.rel = "nofollow sponsored noopener";
+      n.textContent = "نون";
+      acts.appendChild(n);
+    }
+    const ttl = document.createElement("div");
+    ttl.className = "sticky-buy-title";
+    ttl.textContent = pTitle;
+    bar.appendChild(ttl);
+    bar.appendChild(acts);
+    document.body.appendChild(bar);
+    document.body.classList.add("has-sticky-buy");
+    const onScroll = () => bar.classList.toggle("show", window.scrollY > 360);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 6. PWA Service Worker
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
 });

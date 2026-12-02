@@ -631,3 +631,77 @@ tr:nth-child(even) td { background: #fcfaf7; }
 }
 .eeat-box p:last-child { margin-bottom: 0; font-size: 0.86rem; color: var(--muted); }
 .eeat-box a { color: var(--crema-dark); font-weight: 700; }
+
+/* Interactive Cost Calculator & Sticky Mobile Buy Bar */
+.calc-card {
+  background: #fdf8f2;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0 0 24px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.calc-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+.calc-grid input, .calc-grid select {
+  padding: 9px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.calc-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.calc-stat {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+.calc-stat.highlight { border-color: var(--crema-dark); background: #fff9f0; }
+.calc-stat span { display: block; font-size: 0.82rem; color: var(--muted); }
+.calc-stat strong { display: block; margin-top: 4px; font-size: 1.2rem; color: var(--espresso); }
+.sticky-buy { display: none; }
+@media (max-width: 760px) {
+  .sticky-buy {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 40;
+    background: rgba(44, 24, 16, 0.97);
+    color: #fff;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transform: translateY(100%);
+    transition: transform 0.2s ease;
+  }
+  .sticky-buy.show { transform: translateY(0); }
+  .sticky-buy-title { font-size: 0.85rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sticky-buy-actions { display: flex; gap: 6px; flex: none; }
+  .sticky-buy-actions a { padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+  .sticky-buy-actions .sb-amz { background: #ff9900; color: #111; }
+  .sticky-buy-actions .sb-noon { background: #feee00; color: #111; }
+  body.has-sticky-buy { padding-bottom: 64px; }
+}
