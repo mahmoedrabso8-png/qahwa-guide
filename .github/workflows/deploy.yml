@@ -3,7 +3,12 @@ name: Deploy qahwa-guide
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   deploy:
@@ -13,8 +18,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Refresh automated deals catalog
+        run: node scripts/build-auto.mjs
       - name: Run site checks
         run: npm run check
+      - name: Commit weekly auto-refresh if changed
+        if: github.event_name == 'schedule'
+        run: |
+          git config user.name "qahwa-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add saudi-coffee-deals.html sitemap.xml
+          git diff --cached --quiet || (git commit -m "chore: weekly coffee deals refresh [skip ci]" && git push)
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
