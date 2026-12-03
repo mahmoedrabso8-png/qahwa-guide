@@ -88,6 +88,7 @@ a:hover { color: var(--crema-dark); }
   font-weight: 500;
   color: #d8c6b6;
   line-height: 1.1;
+  white-space: nowrap; /* keep the brand block single-line so the web-font swap can never reflow the header (CLS fix) */
 }
 
 .nav-links {
@@ -102,6 +103,7 @@ a:hover { color: var(--crema-dark); }
   border-radius: 8px;
   font-size: 0.94rem;
   font-weight: 600;
+  white-space: nowrap; /* nav stays one line regardless of font swap (CLS fix) */
 }
 .nav-links a:hover, .nav-links a.active {
   background: rgba(200, 138, 75, 0.2);
