@@ -91,6 +91,14 @@ a:hover { color: var(--crema-dark); }
   white-space: nowrap; /* keep the brand block single-line so the web-font swap can never reflow the header (CLS fix) */
 }
 
+/* On narrow phones the tagline + icon + menu button exceed the viewport when the
+   real web font swaps in (fallback is ~6% narrower), which triggers mobile
+   zoom-out reflow (CLS). Hide the tagline under 480px: header width no longer
+   depends on font metrics there. */
+@media (max-width: 480px) {
+  .brand span small { display: none; }
+}
+
 .nav-links {
   display: flex;
   align-items: center;
