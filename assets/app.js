@@ -127,46 +127,59 @@ document.addEventListener("DOMContentLoaded", () => {
     if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
   } catch (e) {}
   const hdrInner = document.querySelector(".header-inner");
-  if (hdrInner && !document.getElementById("qahwa-theme-btn")) {
-    const tools = document.createElement("div");
-    tools.className = "hdr-tools";
-
-    const csw = document.createElement("div");
-    csw.className = "country-sw";
-    csw.setAttribute("role", "group");
-    csw.setAttribute("aria-label", "اختيار الدولة والمتجر");
-    [["sa", "السعودية"], ["ae", "الإمارات"], ["eg", "مصر"]].forEach(([code, label]) => {
-      const cb = document.createElement("button");
-      cb.type = "button";
-      cb.setAttribute("data-cc", code);
-      cb.textContent = label;
+  if (hdrInner) {
+    // The .hdr-tools markup is static in the HTML (CLS fix: no post-paint header
+    // injection). Bind to it; create it only as a fallback for stale cached HTML.
+    let tools = hdrInner.querySelector(".hdr-tools");
+    if (!tools) {
+      tools = document.createElement("div");
+      tools.className = "hdr-tools";
+      const cswNew = document.createElement("div");
+      cswNew.className = "country-sw";
+      cswNew.setAttribute("role", "group");
+      cswNew.setAttribute("aria-label", "اختيار الدولة والمتجر");
+      [["sa", "السعودية"], ["ae", "الإمارات"], ["eg", "مصر"]].forEach(([code, label]) => {
+        const cb = document.createElement("button");
+        cb.type = "button";
+        cb.setAttribute("data-cc", code);
+        cb.textContent = label;
+        cswNew.appendChild(cb);
+      });
+      tools.appendChild(cswNew);
+      const tbtnNew = document.createElement("button");
+      tbtnNew.id = "qahwa-theme-btn";
+      tbtnNew.type = "button";
+      tbtnNew.className = "theme-btn";
+      tbtnNew.setAttribute("aria-label", "تبديل الوضع الليلي والنهاري");
+      tools.appendChild(tbtnNew);
+      hdrInner.appendChild(tools);
+    }
+    tools.querySelectorAll(".country-sw button[data-cc]").forEach((cb) => {
+      const code = cb.getAttribute("data-cc");
       cb.classList.toggle("on", code === activeCC);
       cb.setAttribute("aria-pressed", String(code === activeCC));
-      cb.addEventListener("click", () => window.__setQahwaCountry(code, true));
-      csw.appendChild(cb);
+      if (!cb.__qahwaBound) {
+        cb.__qahwaBound = true;
+        cb.addEventListener("click", () => window.__setQahwaCountry(code, true));
+      }
     });
-    tools.appendChild(csw);
-
-    const tbtn = document.createElement("button");
-    tbtn.id = "qahwa-theme-btn";
-    tbtn.type = "button";
-    tbtn.className = "theme-btn";
-    tbtn.setAttribute("aria-label", "تبديل الوضع الليلي والنهاري");
-    const syncT = () => {
-      const dk = document.documentElement.getAttribute("data-theme") === "dark";
-      tbtn.textContent = dk ? "☀️" : "🌙";
-      tbtn.setAttribute("aria-pressed", String(dk));
-    };
-    syncT();
-    tbtn.addEventListener("click", () => {
-      const dk = document.documentElement.getAttribute("data-theme") === "dark";
-      const next = dk ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("qahwa-theme", next); } catch (e) {}
+    const tbtn = tools.querySelector("#qahwa-theme-btn");
+    if (tbtn && !tbtn.__qahwaBound) {
+      tbtn.__qahwaBound = true;
+      const syncT = () => {
+        const dk = document.documentElement.getAttribute("data-theme") === "dark";
+        tbtn.textContent = dk ? "☀️" : "🌙";
+        tbtn.setAttribute("aria-pressed", String(dk));
+      };
       syncT();
-    });
-    tools.appendChild(tbtn);
-    hdrInner.appendChild(tools);
+      tbtn.addEventListener("click", () => {
+        const dk = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = dk ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("qahwa-theme", next); } catch (e) {}
+        syncT();
+      });
+    }
   }
 
   // 2c. Instant Client-Side Filter for Guide & Machine Grids (skip homepage which has #article-search)
