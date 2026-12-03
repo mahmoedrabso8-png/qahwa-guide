@@ -18,10 +18,20 @@
   --shadow: 0 6px 24px rgba(35, 20, 13, 0.06);
 }
 
+/* Metric-matched fallback for Tajawal: keeps line boxes and text wrap stable while the web font loads (CLS fix) */
+@font-face {
+  font-family: 'Tajawal Fallback';
+  src: local('Noto Sans Arabic'), local('NotoSansArabic'), local('Tahoma'), local('Arial');
+  size-adjust: 94.03%;
+  ascent-override: 68.38%;
+  descent-override: 37.97%;
+  line-gap-override: 21.27%;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+  font-family: 'Tajawal', 'Tajawal Fallback', 'Cairo', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.8;
@@ -119,6 +129,15 @@ a:hover { color: var(--crema-dark); }
   text-align: center;
 }
 .disclosure-bar a { text-decoration: underline; font-weight: 700; }
+
+
+/* Reserve disclosure-bar height on phones so the web-font swap cannot shift the page (CLS fix) */
+@media (max-width: 480px) {
+  .disclosure-bar { min-height: 89.6px; }
+}
+@media (min-width: 481px) and (max-width: 640px) {
+  .disclosure-bar { min-height: 65.4px; }
+}
 
 /* Hero */
 .hero {
