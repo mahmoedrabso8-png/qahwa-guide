@@ -864,15 +864,15 @@ tr:nth-child(even) td { background: #fcfaf7; }
 .site-footer a,
 .eeat-box p a,
 .related-box a,
-.finder-note a {
+.finder-card .finder-note a {
   display: inline-block;
   min-height: 24px;
   line-height: 24px;
 }
-.finder-note {
+.finder-card .finder-note {
   margin: 12px 0 0;
   font-size: 0.82rem;
   color: var(--muted);
   line-height: 1.9;
 }
-.finder-note a { color: var(--crema-dark); font-weight: 700; }
+.finder-card .finder-note a { color: var(--crema-dark); font-weight: 700; }
