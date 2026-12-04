@@ -20,6 +20,8 @@ jobs:
           node-version: 20
       - name: Refresh automated deals catalog
         run: node scripts/build-auto.mjs
+      - name: Sync article counts from data
+        run: node scripts/sync-counts.mjs
       - name: Run site checks
         run: npm run check
       - name: Commit weekly auto-refresh if changed
