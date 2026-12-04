@@ -859,3 +859,20 @@ tr:nth-child(even) td { background: #fcfaf7; }
 .buyer-checklist h2 { margin-top: 0; font-size: 1.18rem; }
 .buyer-checklist ul { margin: 10px 0 0; padding-inline-start: 20px; }
 .buyer-checklist li { margin-bottom: 6px; }
+
+/* 24px tap targets for inline text links (footer lists, editorial box, related links, picker note) */
+.site-footer a,
+.eeat-box p a,
+.related-box a,
+.finder-note a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.finder-note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.finder-note a { color: var(--crema-dark); font-weight: 700; }
