@@ -153,7 +153,7 @@ for (const mk of MARKETS) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=19" />
+  <link rel="stylesheet" href="/assets/style.css?v=24" />
   <link rel="canonical" href="https://qahwa.maelumatii.com/${mk.slug}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:type" content="website" />
@@ -261,8 +261,8 @@ for (const mk of MARKETS) {
     if(selA && selB){ selA.addEventListener("change", renderCmp); selB.addEventListener("change", renderCmp); renderCmp(); }
   });
   </script>
-  <script src="/assets/affiliate-config.js"></script>
-  <script src="/assets/app.js"></script>
+  <script src="/assets/affiliate-config.js?v=25"></script>
+  <script src="/assets/app.js?v=25"></script>
 </body>
 </html>
 `;
