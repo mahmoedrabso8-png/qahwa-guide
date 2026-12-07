@@ -261,7 +261,7 @@ for (const mk of MARKETS) {
     if(selA && selB){ selA.addEventListener("change", renderCmp); selB.addEventListener("change", renderCmp); renderCmp(); }
   });
   </script>
-  <script src="/assets/affiliate-config.js?v=25"></script>
+  <script src="/assets/affiliate-config.js?v=26"></script>
   <script src="/assets/app.js?v=26"></script>
 </body>
 </html>

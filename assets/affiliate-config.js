@@ -108,6 +108,26 @@ window.AFFILIATE_CONFIG = {
     "stanley-yeti-mug": { amazon: "https://www.amazon.sa/s?k=Stanley+Trigger+Action+Yeti+Rambler+coffee+mug", noon: "https://s.noon.com/TMQecQYYPf4" },
     "monin-syrup": { amazon: "https://www.amazon.sa/s?k=Monin+caramel+vanilla+hazelnut+coffee+syrup", noon: "https://s.noon.com/X76zBRFh8_k" },
     "torani-syrup": { amazon: "https://www.amazon.sa/s?k=Torani+coffee+syrup+sauce+caramel", noon: "https://s.noon.com/vm1NHif7sZE" },
-    "specialty-beans-saudi": { amazon: "https://www.amazon.sa/s?k=specialty+coffee+beans+espresso+whole+bean", noon: "https://s.noon.com/yF7G7QRpA54" }
+    "specialty-beans-saudi": { amazon: "https://www.amazon.sa/s?k=specialty+coffee+beans+espresso+whole+bean", noon: "https://s.noon.com/yF7G7QRpA54" },
+    "thermal-drip-brewer": { amazon: "https://www.amazon.sa/s?k=Braun+PurAroma+7+thermal+carafe+coffee+maker&tag=zezo0b8-21", noon: "https://s.noon.com/c1Xqy5T4pFE" },
+    "home-coffee-roaster": { amazon: "https://www.amazon.sa/s?k=home+coffee+roaster&tag=zezo0b8-21", noon: "https://s.noon.com/zJDZRn7tWu8" },
+    "delonghi-primadonna-soul": { amazon: "https://www.amazon.sa/s?k=De%27Longhi+PrimaDonna+Soul&tag=zezo0b8-21", noon: "https://s.noon.com/aEid7rEvepE" },
+    "arabic-coffee-thermos": { amazon: "https://www.amazon.sa/s?k=Arabic+coffee+vacuum+flask&tag=zezo0b8-21", noon: "https://s.noon.com/T8d79QnUgDQ" },
+    "reusable-nespresso-pods": { amazon: "https://www.amazon.sa/s?k=reusable+refillable+Nespresso+capsules&tag=zezo0b8-21", noon: "https://s.noon.com/ia89kgaaVLU" },
+    "arzum-okka-milk": { amazon: "https://www.amazon.sa/s?k=Arzum+Okka+Rich+Spin&tag=zezo0b8-21", noon: "https://s.noon.com/rKxNdhf-xG8" },
+    "illy-y33": { amazon: "https://www.amazon.sa/s?k=illy+Y3.3+iperEspresso&tag=zezo0b8-21", noon: "https://s.noon.com/1RhaKI2h2UI" },
+    "nespresso-vertuo-creatista": { amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Creatista&tag=zezo0b8-21", noon: "https://s.noon.com/dQrEt5kNDKs" },
+    "nespresso-vertuo-next": { amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Next&tag=zezo0b8-21", noon: "https://s.noon.com/i5uNwWf-PHE" },
+    "outin-nano": { amazon: "https://www.amazon.sa/s?k=Outin+Nano+portable+espresso&tag=zezo0b8-21", noon: "https://s.noon.com/_aZVGSdjPjE" },
+    "wacaco-minipresso": { amazon: "https://www.amazon.sa/s?k=Wacaco+Minipresso&tag=zezo0b8-21", noon: "https://s.noon.com/MjuijWBGvBg" },
+    "sage-barista-touch-impress": { amazon: "https://www.amazon.sa/s?k=Sage+Barista+Touch+Impress&tag=zezo0b8-21", noon: "https://s.noon.com/vHj-56quXB4" },
+    "nespresso-vertuo": { amazon: "https://www.amazon.sa/s?k=Nespresso+Vertuo+Pop&tag=zezo0b8-21", noon: "https://s.noon.com/EgDT_DnTAgU" },
+    "delonghi-ecp3531": { amazon: "https://www.amazon.sa/s?k=Delonghi+ECP35.31+espresso+machine&tag=zezo0b8-21", noon: "https://s.noon.com/XE1Gf_BA_0g" },
+    "sage-bambino": { amazon: "https://www.amazon.sa/s?k=Sage+Breville+Bambino+SES450&tag=zezo0b8-21", noon: "https://s.noon.com/WBf4bCAQUTw" },
+    "loveramics-cups": { amazon: "https://www.amazon.sa/s?k=Loveramics+cups&tag=zezo0b8-21", noon: "https://s.noon.com/VVztyZMaYiM" },
+    "budget-burr-grinder": { amazon: "https://www.amazon.sa/s?k=electric+burr+coffee+grinder&tag=zezo0b8-21", noon: "https://s.noon.com/tOYjuYH40PY" },
+    "matcha-whisk-kit": { amazon: "https://www.amazon.sa/s?k=Japanese+Matcha+whisk+set+ceremonial+grade+matcha&tag=zezo0b8-21", noon: "https://s.noon.com/xkMXOevZBEg" },
+    "tamping-station": { amazon: "https://www.amazon.sa/s?k=espresso+tamping+station&tag=zezo0b8-21", noon: "https://s.noon.com/tCT2OM20cQQ" },
+    "fellow-ode-gen2": { amazon: "https://www.amazon.sa/s?k=Fellow+Ode+Gen+2+grinder&tag=zezo0b8-21", noon: "https://s.noon.com/F_iDXk4F3GY" }
   }
 };
