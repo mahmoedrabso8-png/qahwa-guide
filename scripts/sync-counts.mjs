@@ -25,7 +25,7 @@ const NON_ARTICLE_ROOT = new Set([
 const CATEGORIES = [
   { dir: 'espresso-machines', labels: ['مكائن الإسبريسو', 'الإسبريسو'] },
   { dir: 'automatic-machines', labels: ['الأوتوماتيكية والباردة', 'الأوتوماتيكية'] },
-  { dir: 'capsule-turkish', labels: ['الكبسولات والتركية والسعودية', 'الكبسولات والسعودية'] },
+  { dir: 'capsule-turkish', labels: ['الكبسولات والتركية والقهوة السعودية', 'الكبسولات والتركية والسعودية', 'الكبسولات والسعودية'] },
   { dir: 'comparisons', labels: ['المقارنات المباشرة VS', 'المقارنات VS'] },
   { dir: 'grinders-accessories', labels: ['المطاحن والأدوات والوصفات', 'المطاحن والأدوات'] },
 ];
