@@ -133,7 +133,7 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <h2>مكتبة الأدلة الكاملة: <span id="visible-count">153</span> مقالاً</h2>
+        <h2>مكتبة الأدلة الكاملة<span id="visible-count-wrap" hidden> (<span id="visible-count">153</span>)</span></h2>
         <p>فلتر حسب القسم أو ابحث باسم أي مكينة أو ماركة فوراً</p>
       </div>
       <input type="search" id="article-search" placeholder="ابحث (مثلاً: سميج، ريفيليا، ثلج، سبانش لاتيه، بريتا)..." style="padding:10px 14px; border:1.5px solid #e8dfd5; border-radius:10px; min-width:300px; font-family:inherit; font-size:0.95rem;" />
@@ -1859,6 +1859,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const showMax = q ? matched.length : limit;
     matched.slice(0, showMax).forEach(function(c) { c.style.display = ""; });
     if (counter) counter.textContent = matched.length;
+    const wrap = document.getElementById("visible-count-wrap");
+    if (wrap) wrap.hidden = (activeCat === "all" && !q);
     if (moreBtn) {
       const rem = matched.length - showMax;
       if (rem > 0) {
