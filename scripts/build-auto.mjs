@@ -149,7 +149,7 @@ for (const mk of MARKETS) {
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عروض وأسعار مكائن القهوة اليوم في ${esc(mk.countryAr)} 2026 | دليل القهوة الخليجي</title>
+  <title>عروض وأسعار مكائن القهوة في ${esc(mk.countryAr)} 2026 | دليل القهوة الخليجي</title>
   <meta name="description" content="قارن أسعار وعروض أشهر ${localMachines.length} مكينة قهوة ومطحنة في ${esc(mk.countryAr)} اليوم عبر ${esc(mk.amzShort)} و${esc(mk.noonShort)}: إسبريسو، أوتوماتيكية، كبسولات، ومطاحن محدثة ${esc(todayAr)}." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
