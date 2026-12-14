@@ -153,7 +153,7 @@ for (const mk of MARKETS) {
   <meta name="description" content="قارن أسعار وعروض أشهر ${localMachines.length} مكينة قهوة ومطحنة في ${esc(mk.countryAr)} اليوم عبر ${esc(mk.amzShort)} و${esc(mk.noonShort)}: إسبريسو، أوتوماتيكية، كبسولات، ومطاحن محدثة ${esc(todayAr)}." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=optional" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css?v=24" />
   <link rel="canonical" href="https://qahwa.maelumatii.com/${mk.slug}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
