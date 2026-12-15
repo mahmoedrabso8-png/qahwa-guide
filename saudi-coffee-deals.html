@@ -2,76 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set',{page_location:location.origin+location.pathname});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});window.maelumatiiAnalyticsGrant=function(){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-Q7K73K3F6R',{page_location:location.origin+location.pathname});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R';document.head.appendChild(g);};
-(function(){
-var K='maelumatii-consent',ID='G-Q7K73K3F6R';
-var L=((document.documentElement.lang||'ar')+'').slice(0,2).toLowerCase();
-var T={
-ar:{t:'نستخدم Google Analytics لنعرف أي الصفحات تفيد القارئ أكثر. لا يُرسل أي شيء قبل موافقتك.',y:'موافق',n:'لا أوافق',link:'إعدادات التحليلات',cur:'اختيارك الحالي: ',none:'لم تختر بعد',g:'موافق',d:'لا أوافق'},
-en:{t:'We use Google Analytics to see which pages readers use. Nothing is sent before you agree.',y:'Agree',n:'No thanks',link:'Analytics settings',cur:'Current choice: ',none:'No choice yet',g:'granted',d:'declined'},
-de:{t:'Wir nutzen Google Analytics, um zu sehen, welche Seiten gelesen werden. Vor Ihrer Zustimmung wird nichts gesendet.',y:'Zustimmen',n:'Ablehnen',link:'Analytics-Einstellungen',cur:'Aktuelle Auswahl: ',none:'Noch keine Auswahl',g:'zugestimmt',d:'abgelehnt'},
-es:{t:'Usamos Google Analytics para ver qué páginas se leen. No se envía nada hasta que aceptes.',y:'Aceptar',n:'Rechazar',link:'Ajustes de analíticas',cur:'Elección actual: ',none:'Aún no hay elección',g:'aceptado',d:'rechazado'}
-};
-var s=T[L]||T.en;
-function cookieVal(){var p=document.cookie.split('; ');for(var i=0;i<p.length;i++){var q=p[i].split('=');if(q[0]===K)return q[1]}return null}
-function cookiesWritable(){try{document.cookie='maelumatii-consent-probe=1;path=/;max-age=60;SameSite=Lax';var ok=document.cookie.indexOf('maelumatii-consent-probe=1')!==-1;document.cookie='maelumatii-consent-probe=;path=/;max-age=0;SameSite=Lax';return ok}catch(e){return false}}
-var canCookie=cookiesWritable();
-/* Resolution order is deliberate: when cookies are writable the cookie is the only source of
-   truth, so a missing or expired cookie means "no choice" and the banner asks again rather than
-   resurrecting an older localStorage answer. localStorage is read only when cookies are blocked.
-   The cookie holds nothing but granted or denied and exists only to remember that answer, which is
-   the strictly-necessary case ePrivacy allows without consent. It covers the analytics tags only;
-   the AdSense tags are not covered by this choice. */
-function readChoice(){if(canCookie){var v=cookieVal();return (v==='granted'||v==='denied')?v:null}try{var l=localStorage.getItem(K);return (l==='granted'||l==='denied')?l:null}catch(e){return null}}
-function saveChoice(v){try{localStorage.setItem(K,v)}catch(e){}if(canCookie){try{document.cookie=K+'='+v+';domain=.maelumatii.com;path=/;max-age=31536000;SameSite=Lax;Secure'}catch(e){}}}
-function clearAnalyticsCookies(){var names=['_ga','_ga_Q7K73K3F6R'],doms=['','domain=.maelumatii.com;','domain='+location.hostname+';'];for(var i=0;i<names.length;i++){for(var j=0;j<doms.length;j++){try{document.cookie=names[i]+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;'+doms[j]}catch(e){}}}}
-function apply(v){
-if(v==='granted'){
-window['ga-disable-'+ID]=false;
-if(window.google_tag_manager){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})}
-else if(typeof window.maelumatiiAnalyticsGrant==='function'){window.maelumatiiAnalyticsGrant()}
-}else{
-window['ga-disable-'+ID]=true;
-clearAnalyticsCookies();
-}
-}
-var openPanel=null;
-function panel(mode){
-var cur=readChoice();
-var d=document.createElement('div');
-d.setAttribute('role','dialog');d.setAttribute('aria-label',s.t);
-d.setAttribute('dir',(L==='ar'||L==='ur')?'rtl':'ltr');
-d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#161616;color:#fff;font:14px/1.5 system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -2px 12px rgba(0,0,0,.28)';
-var p=document.createElement('span');p.style.cssText='max-width:640px';
-p.textContent=s.t+(mode==='settings'?' '+s.cur+(cur==='granted'?s.g:cur==='denied'?s.d:s.none):'');
-var bs='min-width:104px;padding:8px 16px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;cursor:pointer';
-var b1=document.createElement('button');b1.type='button';b1.style.cssText=bs;b1.textContent=s.y;
-var b2=document.createElement('button');b2.type='button';b2.style.cssText=bs;b2.textContent=s.n;
-b1.onclick=function(){saveChoice('granted');d.remove();apply('granted');};
-b2.onclick=function(){saveChoice('denied');d.remove();apply('denied');};
-d.appendChild(p);d.appendChild(b1);d.appendChild(b2);
-document.body.appendChild(d);
-return d;
-}
-function addFooterLink(){
-var a=document.createElement('a');
-a.href='#';a.textContent=s.link;
-a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
-a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
-var f=document.querySelector('footer')||document.body;
-if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
-}
-function start(){
-var cur=readChoice();
-if(cur)apply(cur);else{var el=panel('banner');if(el)el.setAttribute('data-ga-panel','1')}
-addFooterLink();
-}
-if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
-})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>عروض وأسعار مكائن القهوة في السعودية 2026 | دليل القهوة الخليجي</title>
-  <meta name="description" content="قارن أسعار وعروض أشهر 15 مكينة قهوة ومطحنة في السعودية اليوم عبر أمازون السعودية ونون السعودية: إسبريسو، أوتوماتيكية، كبسولات، ومطاحن محدثة 7 ديسمبر 2026." />
+  <meta name="description" content="قارن أسعار وعروض أشهر 15 مكينة قهوة ومطحنة في السعودية اليوم عبر أمازون السعودية ونون السعودية: إسبريسو، أوتوماتيكية، كبسولات، ومطاحن محدثة 15 ديسمبر 2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=optional" rel="stylesheet" />
@@ -81,7 +15,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="دليل القهوة الخليجي" />
   <meta property="og:locale" content="ar_AR" />
-  <meta property="og:title" content="عروض وأسعار مكائن القهوة في السعودية 2026 | دليل القهوة الخليجي" />
+  <meta property="og:title" content="عروض وأسعار مكائن القهوة اليوم في السعودية 2026 | دليل القهوة الخليجي" />
   <meta property="og:description" content="قارن أسعار وعروض أشهر مكائن القهوة والمطاحن في السعودية اليوم عبر أمازون ونون." />
   <meta property="og:url" content="https://qahwa.maelumatii.com/saudi-coffee-deals" />
   <meta property="og:image" content="https://qahwa.maelumatii.com/assets/og-image.png" />
@@ -119,9 +53,9 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     <div class="article-wrapper">
       <div class="breadcrumbs"><a href="/">الرئيسية</a> / <span>عروض وأسعار مكائن القهوة في السعودية</span></div>
       <div class="article-header">
-        <span class="tag">محدث تلقائياً • 7 ديسمبر 2026</span>
+        <span class="tag">محدث تلقائياً • 15 ديسمبر 2026</span>
         <h1>عروض وأسعار مكائن القهوة اليوم في السعودية (أمازون ونون)</h1>
-        <p class="google-anno-skip">مقارنة سريعة لأشهر 15 مكينة قهوة ومطحنة في السعودية مصنفة حسب النوع والميزانية بالريال السعودي، مع روابط مباشرة للتحقق من السعر الفعلي والتوفر في أمازون السعودية ونون السعودية.</p>
+        <p>مقارنة سريعة لأشهر 15 مكينة قهوة ومطحنة في السعودية مصنفة حسب النوع والميزانية بالريال السعودي، مع روابط مباشرة للتحقق من السعر الفعلي والتوفر في أمازون السعودية ونون السعودية.</p>
         <div class="country-hub-bar" aria-label="اختر الدولة">
         <a href="/saudi-coffee-deals" class="active">🇸🇦 عروض السعودية (ر.س)</a>
         <a href="/uae-coffee-deals">🇦🇪 عروض الإمارات (د.إ)</a>
@@ -130,7 +64,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       </div>
       <section class="product-box" id="machine-compare" style="margin:18px 0 24px">
         <h2 style="margin-top:0">⚔️ قارن بين أي مكينتين جنباً إلى جنب (السعودية)</h2>
-        <p style="color:var(--muted);font-size:.92rem;margin-bottom:12px" class="google-anno-skip">اختر مكينتين من القائمة لمقارنة الفئة السعرية ومقاس البورتافلتر وأبرز المميزات وروابط الشراء المباشرة:</p>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:12px">اختر مكينتين من القائمة لمقارنة الفئة السعرية ومقاس البورتافلتر وأبرز المميزات وروابط الشراء المباشرة:</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
           <div><label for="cmp-a" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الأولى</label><select id="cmp-a" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit"><option value="hibrew-h10b">HiBREW H10B (420 – 560 ر.س)</option><option value="hibrew-h10a" selected>HiBREW H10A (750 – 980 ر.س)</option><option value="delonghi-dedica">De'Longhi Dedica EC685 (720 – 950 ر.س)</option><option value="delonghi-dedica-arte">De'Longhi Dedica Arte EC885 (950 – 1,250 ر.س)</option><option value="sage-bambino-plus">Sage / Breville Bambino Plus (1,850 – 2,300 ر.س)</option><option value="sage-barista-express">Sage / Breville Barista Express (2,400 – 3,100 ر.س)</option><option value="delonghi-magnifica-start">De'Longhi Magnifica Start (1,450 – 1,900 ر.س)</option><option value="philips-2200">Philips 2200 Series (1,500 – 1,950 ر.س)</option><option value="philips-5500">Philips 5500 LatteGo (2,800 – 3,500 ر.س)</option><option value="nespresso-vertuo-pop">Nespresso Vertuo Pop (450 – 690 ر.س)</option><option value="nespresso-inissia">Nespresso Inissia (360 – 520 ر.س)</option><option value="arzum-okka-minico">Arzum Okka Minio (240 – 340 ر.س)</option><option value="dallah-alarab">دلة العرب الكهربائية (290 – 450 ر.س)</option><option value="baratza-encore-esp">Baratza Encore ESP (750 – 980 ر.س)</option><option value="df54-grinder">DF54 Single Dose (950 – 1,280 ر.س)</option></select></div>
           <div><label for="cmp-b" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الثانية</label><select id="cmp-b" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit"><option value="hibrew-h10b">HiBREW H10B (420 – 560 ر.س)</option><option value="hibrew-h10a">HiBREW H10A (750 – 980 ر.س)</option><option value="delonghi-dedica" selected>De'Longhi Dedica EC685 (720 – 950 ر.س)</option><option value="delonghi-dedica-arte">De'Longhi Dedica Arte EC885 (950 – 1,250 ر.س)</option><option value="sage-bambino-plus">Sage / Breville Bambino Plus (1,850 – 2,300 ر.س)</option><option value="sage-barista-express">Sage / Breville Barista Express (2,400 – 3,100 ر.س)</option><option value="delonghi-magnifica-start">De'Longhi Magnifica Start (1,450 – 1,900 ر.س)</option><option value="philips-2200">Philips 2200 Series (1,500 – 1,950 ر.س)</option><option value="philips-5500">Philips 5500 LatteGo (2,800 – 3,500 ر.س)</option><option value="nespresso-vertuo-pop">Nespresso Vertuo Pop (450 – 690 ر.س)</option><option value="nespresso-inissia">Nespresso Inissia (360 – 520 ر.س)</option><option value="arzum-okka-minico">Arzum Okka Minio (240 – 340 ر.س)</option><option value="dallah-alarab">دلة العرب الكهربائية (290 – 450 ر.س)</option><option value="baratza-encore-esp">Baratza Encore ESP (750 – 980 ر.س)</option><option value="df54-grinder">DF54 Single Dose (950 – 1,280 ر.س)</option></select></div>
@@ -150,7 +84,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/espresso.svg" alt="HiBREW H10B" width="78" height="78" loading="lazy" />
         <h3>HiBREW H10B <small style="font-size:.78rem;color:var(--muted)">(إسبريسو)</small></h3>
-        <span class="price-pill google-anno-skip">420 – 560 ر.س</span>
+        <span class="price-pill">420 – 560 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> تحكم PID بالحرارة + عصا تبخير · <strong>النظام/المقاس:</strong> 51 ملم.</p>
       <div class="cta-row">
@@ -164,7 +98,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/espresso.svg" alt="HiBREW H10A" width="78" height="78" loading="lazy" />
         <h3>HiBREW H10A <small style="font-size:.78rem;color:var(--muted)">(إسبريسو)</small></h3>
-        <span class="price-pill google-anno-skip">750 – 980 ر.س</span>
+        <span class="price-pill">750 – 980 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> باسكت غير مضغوط + ترطيب مسبق + PID · <strong>النظام/المقاس:</strong> 58 ملم (تجاري).</p>
       <div class="cta-row">
@@ -178,7 +112,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/espresso.svg" alt="De'Longhi Dedica EC685" width="78" height="78" loading="lazy" />
         <h3>De'Longhi Dedica EC685 <small style="font-size:.78rem;color:var(--muted)">(إسبريسو)</small></h3>
-        <span class="price-pill google-anno-skip">720 – 950 ر.س</span>
+        <span class="price-pill">720 – 950 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> نحيفة 15 سم + تسخين Thermoblock سريع · <strong>النظام/المقاس:</strong> 51 ملم.</p>
       <div class="cta-row">
@@ -192,7 +126,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/espresso.svg" alt="De'Longhi Dedica Arte EC885" width="78" height="78" loading="lazy" />
         <h3>De'Longhi Dedica Arte EC885 <small style="font-size:.78rem;color:var(--muted)">(إسبريسو)</small></h3>
-        <span class="price-pill google-anno-skip">950 – 1,250 ر.س</span>
+        <span class="price-pill">950 – 1,250 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> عصا تبخير My LatteArt الاحترافية · <strong>النظام/المقاس:</strong> 51 ملم.</p>
       <div class="cta-row">
@@ -206,7 +140,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/espresso.svg" alt="Sage / Breville Bambino Plus" width="78" height="78" loading="lazy" />
         <h3>Sage / Breville Bambino Plus <small style="font-size:.78rem;color:var(--muted)">(إسبريسو)</small></h3>
-        <span class="price-pill google-anno-skip">1,850 – 2,300 ر.س</span>
+        <span class="price-pill">1,850 – 2,300 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> تسخين 3 ثوانٍ + تبخير حليب أوتوماتيكي · <strong>النظام/المقاس:</strong> 54 ملم.</p>
       <div class="cta-row">
@@ -220,7 +154,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/espresso.svg" alt="Sage / Breville Barista Express" width="78" height="78" loading="lazy" />
         <h3>Sage / Breville Barista Express <small style="font-size:.78rem;color:var(--muted)">(إسبريسو)</small></h3>
-        <span class="price-pill google-anno-skip">2,400 – 3,100 ر.س</span>
+        <span class="price-pill">2,400 – 3,100 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> مطحنة مدمجة + عداد ضغط + جسم ستانلس · <strong>النظام/المقاس:</strong> 54 ملم.</p>
       <div class="cta-row">
@@ -234,7 +168,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/auto.svg" alt="De'Longhi Magnifica Start" width="78" height="78" loading="lazy" />
         <h3>De'Longhi Magnifica Start <small style="font-size:.78rem;color:var(--muted)">(أوتوماتيكية)</small></h3>
-        <span class="price-pill google-anno-skip">1,450 – 1,900 ر.س</span>
+        <span class="price-pill">1,450 – 1,900 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> طحن وتحضير فوري بالبن الطازج بضغطة زر · <strong>النظام/المقاس:</strong> أوتوماتيكية بالكامل.</p>
       <div class="cta-row">
@@ -248,7 +182,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/auto.svg" alt="Philips 2200 Series" width="78" height="78" loading="lazy" />
         <h3>Philips 2200 Series <small style="font-size:.78rem;color:var(--muted)">(أوتوماتيكية)</small></h3>
-        <span class="price-pill google-anno-skip">1,500 – 1,950 ر.س</span>
+        <span class="price-pill">1,500 – 1,950 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> مطحنة سيراميك هادئة + فلتر AquaClean · <strong>النظام/المقاس:</strong> أوتوماتيكية بالكامل.</p>
       <div class="cta-row">
@@ -262,7 +196,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/auto.svg" alt="Philips 5500 LatteGo" width="78" height="78" loading="lazy" />
         <h3>Philips 5500 LatteGo <small style="font-size:.78rem;color:var(--muted)">(أوتوماتيكية)</small></h3>
-        <span class="price-pill google-anno-skip">2,800 – 3,500 ر.س</span>
+        <span class="price-pill">2,800 – 3,500 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> 20 مشروباً ساخناً وبارداً + إبريق LatteGo سهل الغسل · <strong>النظام/المقاس:</strong> أوتوماتيكية + بارد.</p>
       <div class="cta-row">
@@ -276,7 +210,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/capsule.svg" alt="Nespresso Vertuo Pop" width="78" height="78" loading="lazy" />
         <h3>Nespresso Vertuo Pop <small style="font-size:.78rem;color:var(--muted)">(كبسولات)</small></h3>
-        <span class="price-pill google-anno-skip">450 – 690 ر.س</span>
+        <span class="price-pill">450 – 690 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> 5 أحجام أكواب + قراءة باركود تلقائية · <strong>النظام/المقاس:</strong> كبسولات Vertuo.</p>
       <div class="cta-row">
@@ -290,7 +224,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/capsule.svg" alt="Nespresso Inissia" width="78" height="78" loading="lazy" />
         <h3>Nespresso Inissia <small style="font-size:.78rem;color:var(--muted)">(كبسولات)</small></h3>
-        <span class="price-pill google-anno-skip">360 – 520 ر.س</span>
+        <span class="price-pill">360 – 520 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> خفيفة وسريعة + توفر ضخم للكبسولات المتوافقة · <strong>النظام/المقاس:</strong> كبسولات Original.</p>
       <div class="cta-row">
@@ -304,7 +238,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/turkish.svg" alt="Arzum Okka Minio" width="78" height="78" loading="lazy" />
         <h3>Arzum Okka Minio <small style="font-size:.78rem;color:var(--muted)">(تركية وسعودية)</small></h3>
-        <span class="price-pill google-anno-skip">240 – 340 ر.س</span>
+        <span class="price-pill">240 – 340 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> حساس منع الفوران + طهي هادئ برغوة غنية · <strong>النظام/المقاس:</strong> قهوة تركية.</p>
       <div class="cta-row">
@@ -318,7 +252,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/turkish.svg" alt="دلة العرب الكهربائية" width="78" height="78" loading="lazy" />
         <h3>دلة العرب الكهربائية <small style="font-size:.78rem;color:var(--muted)">(تركية وسعودية)</small></h3>
-        <span class="price-pill google-anno-skip">290 – 450 ر.س</span>
+        <span class="price-pill">290 – 450 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> تحضير القهوة السعودية بالهيل وحفظ الحرارة ساعتين · <strong>النظام/المقاس:</strong> قهوة سعودية.</p>
       <div class="cta-row">
@@ -332,7 +266,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/grinder.svg" alt="Baratza Encore ESP" width="78" height="78" loading="lazy" />
         <h3>Baratza Encore ESP <small style="font-size:.78rem;color:var(--muted)">(مطاحن)</small></h3>
-        <span class="price-pill google-anno-skip">750 – 980 ر.س</span>
+        <span class="price-pill">750 – 980 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> تروس مخروطية دقيقة للإسبريسو والتقطير معاً · <strong>النظام/المقاس:</strong> 40 درجة طحن.</p>
       <div class="cta-row">
@@ -346,7 +280,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/grinder.svg" alt="DF54 Single Dose" width="78" height="78" loading="lazy" />
         <h3>DF54 Single Dose <small style="font-size:.78rem;color:var(--muted)">(مطاحن)</small></h3>
-        <span class="price-pill google-anno-skip">950 – 1,280 ر.س</span>
+        <span class="price-pill">950 – 1,280 ر.س</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> أقل هدر للبن (Single Dose) وطحن احترافي متجانس · <strong>النظام/المقاس:</strong> تروس مسطحة 54 ملم.</p>
       <div class="cta-row">
@@ -360,7 +294,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom">
-        <span>© 2026 دليل القهوة الخليجي — آخر تحديث تلقائي: 2026-12-07.</span>
+        <span>© 2026 دليل القهوة الخليجي — آخر تحديث تلقائي: 2026-12-15.</span>
         <span>الأسعار تقريبية بالريال السعودي؛ تحقق من السعر النهائي في المتجر.</span>
       </div>
     </div>
@@ -385,7 +319,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       if(!a||!b||!out)return;
       out.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:.93rem"><thead><tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">وجه المقارنة</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(a.name)+'</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(b.name)+'</th></tr></thead><tbody>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النوع</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.catAr)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.catAr)+'</td></tr>'
-        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)" class="google-anno-skip"><strong>النطاق السعري</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(a.priceRange)+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(b.priceRange)+'</strong></td></tr>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النطاق السعري</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(a.priceRange)+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(b.priceRange)+'</strong></td></tr>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>البورتافلتر / النظام</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.portafilter)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.portafilter)+'</td></tr>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الميزة الأبرز</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.highlight)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.highlight)+'</td></tr>'
         +'<tr><td style="padding:8px"><strong>الشراء والمراجعة</strong></td>'
