@@ -207,8 +207,8 @@ for (const mk of MARKETS) {
         <h2 style="margin-top:0">⚔️ قارن بين أي مكينتين جنباً إلى جنب (${esc(mk.countryAr)})</h2>
         <p style="color:var(--muted);font-size:.92rem;margin-bottom:12px">اختر مكينتين من القائمة لمقارنة الفئة السعرية ومقاس البورتافلتر وأبرز المميزات وروابط الشراء المباشرة:</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
-          <div><label for="cmp-a" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الأولى</label><select id="cmp-a" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit">${localMachines.map((m, i) => `<option value="${esc(m.id)}"${i === 1 ? ' selected' : ''}>${esc(m.name)} (${esc(m.priceRange)})</option>`).join('')}</select></div>
-          <div><label for="cmp-b" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الثانية</label><select id="cmp-b" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit">${localMachines.map((m, i) => `<option value="${esc(m.id)}"${i === 2 ? ' selected' : ''}>${esc(m.name)} (${esc(m.priceRange)})</option>`).join('')}</select></div>
+          <div><label for="cmp-a" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الأولى</label><select id="cmp-a" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit">${localMachines.map((m, i) => `<option value="${esc(m.id)}"${i === 1 ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select></div>
+          <div><label for="cmp-b" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:4px">المكينة الثانية</label><select id="cmp-b" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--border,#ddd);font:inherit">${localMachines.map((m, i) => `<option value="${esc(m.id)}"${i === 2 ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select></div>
         </div>
         <div id="cmp-out" style="overflow-x:auto"></div>
       </section>
@@ -241,7 +241,7 @@ for (const mk of MARKETS) {
         boxes.forEach(function(el) { el.style.display = (c === "all" || el.getAttribute("data-cat") === c) ? "" : "none"; });
       });
     });
-    var MS = ${JSON.stringify(localMachines)};
+    var MS = ${JSON.stringify(localMachines.map(({ priceRange, ...rest }) => rest))};
     var selA = document.getElementById("cmp-a"), selB = document.getElementById("cmp-b"), out = document.getElementById("cmp-out");
     function escH(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
     function renderCmp(){
@@ -250,7 +250,7 @@ for (const mk of MARKETS) {
       if(!a||!b||!out)return;
       out.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:.93rem"><thead><tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">وجه المقارنة</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(a.name)+'</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(b.name)+'</th></tr></thead><tbody>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النوع</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.catAr)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.catAr)+'</td></tr>'
-        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النطاق السعري</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(a.priceRange)+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+escH(b.priceRange)+'</strong></td></tr>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الفئة السعرية</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+'نطاق تقريبي حسب الفئة'+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+'نطاق تقريبي حسب الفئة'+'</strong></td></tr>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>البورتافلتر / النظام</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.portafilter)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.portafilter)+'</td></tr>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الميزة الأبرز</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.highlight)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.highlight)+'</td></tr>'
         +'<tr><td style="padding:8px"><strong>الشراء والمراجعة</strong></td>'
@@ -326,7 +326,7 @@ const feedItems = [
     desc: 'كيف تقرأ كيس القهوة المختصة وتختار الحبوب المناسبة للإسبريسو وV60.',
   },
   ...machines.map((m) => ({
-    title: `${m.name} (${m.priceRange}) — ${m.catAr}`,
+    title: `${m.name} — ${m.catAr}`,
     link: 'https://qahwa.maelumatii.com' + m.guide,
     desc: `${m.highlight} · النظام/المقاس: ${m.portafilter}.`,
   })),
