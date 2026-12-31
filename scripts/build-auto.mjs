@@ -96,7 +96,7 @@ for (const mk of MARKETS) {
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/${esc(m.cat)}.svg" alt="${esc(m.name)}" width="78" height="78" loading="lazy" />
         <h3>${esc(m.name)} <small style="font-size:.78rem;color:var(--muted)">(${esc(m.catAr)})</small></h3>
-        <span class="price-pill">${esc(m.priceRange)}</span>
+        <span class="price-pill">نطاق تقريبي حسب الفئة</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> ${esc(m.highlight)} · <strong>النظام/المقاس:</strong> ${esc(m.portafilter)}.</p>
       <div class="cta-row">
@@ -198,7 +198,7 @@ for (const mk of MARKETS) {
     <div class="article-wrapper">
       <div class="breadcrumbs"><a href="/">الرئيسية</a> / <span>عروض وأسعار مكائن القهوة في ${esc(mk.countryAr)}</span></div>
       <div class="article-header">
-        <span class="tag">محدث تلقائياً • ${esc(todayAr)}</span>
+        <span class="tag">دليل شراء ومقارنة</span>
         <h1>عروض وأسعار مكائن القهوة اليوم في ${esc(mk.countryAr)} (أمازون ونون)</h1>
         <p>مقارنة سريعة لأشهر ${localMachines.length} مكينة قهوة ومطحنة في ${esc(mk.countryAr)} مصنفة حسب النوع والميزانية ${esc(mk.curWord)}، مع روابط مباشرة للتحقق من السعر الفعلي والتوفر في ${esc(mk.amzShort)} و${esc(mk.noonShort)}.</p>
         ${hubBar}
@@ -226,8 +226,7 @@ for (const mk of MARKETS) {
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom">
-        <span>© 2026 دليل القهوة الخليجي — آخر تحديث تلقائي: ${esc(todayIso)}.</span>
-        <span>الأسعار تقريبية ${esc(mk.curWord)}؛ تحقق من السعر النهائي في المتجر.</span>
+        <span>© 2026 دليل القهوة الخليجي — الأسعار نطاقات تقديرية مكتوبة يدوياً؛ تحقق من المتجر.</span>
       </div>
     </div>
   </footer>
