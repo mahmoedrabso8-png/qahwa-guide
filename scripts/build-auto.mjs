@@ -1,6 +1,25 @@
 // scripts/build-auto.mjs — Generates & refreshes saudi-coffee-deals.html, uae-coffee-deals.html,
 // egypt-coffee-deals.html, sitemap.xml entries, and feed.xml from data/machines.json.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
+
+// The consent banner and the analytics bootstrap are maintained as one block in
+// the hand-written pages. These three pages are generated, so they take the same
+// block from index.html instead of carrying a copy that drifts from it.
+// CONSENT_SHA pins the block: if it changes upstream, this build fails until
+// someone has looked at the change.
+const CONSENT_SHA = '89f903ba54e278f89e300eea266d38086205681887a65536c6b61bc3736f4e13';
+function readConsentBlock() {
+  const src = fs.readFileSync('index.html', 'utf8');
+  const start = src.indexOf('window.dataLayer');
+  const end = src.indexOf('</script>', src.indexOf('document.body.appendChild(d)', start));
+  if (start < 0 || end < 0) throw new Error('consent block not found in index.html');
+  const block = src.slice(start, end);
+  const sha = crypto.createHash('sha256').update(block).digest('hex');
+  if (sha !== CONSENT_SHA) throw new Error(`consent block in index.html changed (sha ${sha}); review it, then update CONSENT_SHA`);
+  return block;
+}
+const consentBlock = readConsentBlock();
 
 const machines = JSON.parse(fs.readFileSync('data/machines.json', 'utf8'));
 const todayIso = new Date().toISOString().slice(0, 10);
@@ -25,8 +44,8 @@ const MARKETS = [
     noonShort: 'نون السعودية',
     mult: 1,
     roundTo: 10,
-    faqQ: 'ما أفضل مكينة إسبريسو بحدود 1000 ريال في السعودية اليوم؟',
-    faqA: 'تتصدر HiBREW H10A (بورتافلتر 58 ملم وتحكم PID) وديلونجي ديديكا EC685 (حجم نحيف واعتمادية عالية) فئة 700–1,000 ريال في أمازون السعودية ونون.',
+    faqQ: 'ما أفضل مكينة إسبريسو بحدود 1000 ريال في السعودية؟',
+    faqA: 'تتصدر HiBREW H10A (بورتافلتر 58 ملم وتحكم PID) وديلونجي ديديكا EC685 (حجم نحيف واعتمادية عالية) فئة المكائن الاقتصادية في أمازون السعودية ونون.',
   },
   {
     cc: 'ae',
@@ -44,8 +63,8 @@ const MARKETS = [
     noonShort: 'نون الإمارات',
     mult: 0.98,
     roundTo: 10,
-    faqQ: 'ما أفضل مكينة إسبريسو بحدود 1000 درهم في الإمارات اليوم؟',
-    faqA: 'تتصدر HiBREW H10A (بورتافلتر 58 ملم وتحكم PID) وديلونجي ديديكا EC685 فئة 700–950 درهماً في أمازون الإمارات ونون الإمارات.',
+    faqQ: 'ما أفضل مكينة إسبريسو بحدود 1000 درهم في الإمارات؟',
+    faqA: 'تتصدر HiBREW H10A (بورتافلتر 58 ملم وتحكم PID) وديلونجي ديديكا EC685 فئة المكائن الاقتصادية في أمازون الإمارات ونون الإمارات.',
   },
   {
     cc: 'eg',
@@ -63,18 +82,10 @@ const MARKETS = [
     noonShort: 'نون مصر',
     mult: 13.2,
     roundTo: 100,
-    faqQ: 'ما أفضل مكينة إسبريسو منزلية اقتصادية في مصر اليوم؟',
+    faqQ: 'ما أفضل مكينة إسبريسو منزلية اقتصادية في مصر؟',
     faqA: 'تعد HiBREW H10B وديلونجي ديديكا EC685 ونسبريسو إينيسيا من أكثر المكائن طلباً وتوفراً على أمازون مصر ونون مصر بأسعار تنافسية.',
   },
 ];
-
-function convertPriceRange(sarRange, market) {
-  if (market.cc === 'sa') return sarRange;
-  const nums = [...String(sarRange).matchAll(/[\d,]+/g)].map((m) => parseInt(m[0].replace(/,/g, ''), 10));
-  if (nums.length < 2) return sarRange;
-  const conv = (n) => Math.round((n * market.mult) / market.roundTo) * market.roundTo;
-  return `${conv(nums[0]).toLocaleString('en-US')} – ${conv(nums[1]).toLocaleString('en-US')} ${market.sym}`;
-}
 
 function marketLinks(m, market) {
   const amzUrlObj = new URL(m.amazon);
@@ -86,7 +97,7 @@ function marketLinks(m, market) {
     const q = amzUrlObj.searchParams.get('k') || m.name;
     noon = `https://www.noon.com/${market.noonPath}/search/?q=${encodeURIComponent(q)}`;
   }
-  return { amazon, noon, priceRange: convertPriceRange(m.priceRange, market) };
+  return { amazon, noon };
 }
 
 for (const mk of MARKETS) {
@@ -109,7 +120,7 @@ for (const mk of MARKETS) {
   const itemListLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `دليل عروض وأسعار مكائن القهوة اليوم في ${mk.countryAr}`,
+    name: `دليل عروض وأسعار مكائن القهوة في ${mk.countryAr}`,
     numberOfItems: localMachines.length,
     itemListElement: localMachines.map((m, i) => ({
       '@type': 'ListItem',
@@ -147,10 +158,11 @@ for (const mk of MARKETS) {
 <html lang="ar" dir="rtl">
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
+  <script>${consentBlock}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>عروض وأسعار مكائن القهوة في ${esc(mk.countryAr)} 2026 | دليل القهوة الخليجي</title>
-  <meta name="description" content="قارن أسعار وعروض أشهر ${localMachines.length} مكينة قهوة ومطحنة في ${esc(mk.countryAr)} اليوم عبر ${esc(mk.amzShort)} و${esc(mk.noonShort)}: إسبريسو، أوتوماتيكية، كبسولات، ومطاحن محدثة ${esc(todayAr)}." />
+  <meta name="description" content="قارن أسعار وعروض أشهر ${localMachines.length} مكينة قهوة ومطحنة في ${esc(mk.countryAr)} عبر ${esc(mk.amzShort)} و${esc(mk.noonShort)}: إسبريسو، أوتوماتيكية، كبسولات، ومطاحن. صفحة محدثة ${esc(todayAr)}." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=optional" rel="stylesheet" />
@@ -160,8 +172,8 @@ for (const mk of MARKETS) {
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="دليل القهوة الخليجي" />
   <meta property="og:locale" content="ar_AR" />
-  <meta property="og:title" content="عروض وأسعار مكائن القهوة اليوم في ${esc(mk.countryAr)} 2026 | دليل القهوة الخليجي" />
-  <meta property="og:description" content="قارن أسعار وعروض أشهر مكائن القهوة والمطاحن في ${esc(mk.countryAr)} اليوم عبر أمازون ونون." />
+  <meta property="og:title" content="عروض وأسعار مكائن القهوة في ${esc(mk.countryAr)} 2026 | دليل القهوة الخليجي" />
+  <meta property="og:description" content="قارن أسعار وعروض أشهر مكائن القهوة والمطاحن في ${esc(mk.countryAr)} عبر أمازون ونون." />
   <meta property="og:url" content="https://qahwa.maelumatii.com/${mk.slug}" />
   <meta property="og:image" content="https://qahwa.maelumatii.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -182,7 +194,7 @@ for (const mk of MARKETS) {
       <button class="menu-toggle" aria-label="القائمة">☰</button>
       <ul class="nav-links">
         <li><a href="/">الرئيسية</a></li>
-        <li><a href="/${mk.slug}" class="active">عروض اليوم</a></li>
+        <li><a href="/${mk.slug}" class="active">العروض</a></li>
         <li><a href="/coffee-ratio-calculator">حاسبة القهوة</a></li>
         <li><a href="/espresso-machines/">مكائن الإسبريسو</a></li>
         <li><a href="/automatic-machines/">الأوتوماتيكية</a></li>
@@ -199,7 +211,7 @@ for (const mk of MARKETS) {
       <div class="breadcrumbs"><a href="/">الرئيسية</a> / <span>عروض وأسعار مكائن القهوة في ${esc(mk.countryAr)}</span></div>
       <div class="article-header">
         <span class="tag">دليل شراء ومقارنة</span>
-        <h1>عروض وأسعار مكائن القهوة اليوم في ${esc(mk.countryAr)} (أمازون ونون)</h1>
+        <h1>عروض وأسعار مكائن القهوة في ${esc(mk.countryAr)} (أمازون ونون)</h1>
         <p>مقارنة سريعة لأشهر ${localMachines.length} مكينة قهوة ومطحنة في ${esc(mk.countryAr)} مصنفة حسب النوع والميزانية ${esc(mk.curWord)}، مع روابط مباشرة للتحقق من السعر الفعلي والتوفر في ${esc(mk.amzShort)} و${esc(mk.noonShort)}.</p>
         ${hubBar}
       </div>
@@ -241,7 +253,7 @@ for (const mk of MARKETS) {
         boxes.forEach(function(el) { el.style.display = (c === "all" || el.getAttribute("data-cat") === c) ? "" : "none"; });
       });
     });
-    var MS = ${JSON.stringify(localMachines.map(({ priceRange, ...rest }) => rest))};
+    var MS = ${JSON.stringify(localMachines)};
     var selA = document.getElementById("cmp-a"), selB = document.getElementById("cmp-b"), out = document.getElementById("cmp-out");
     function escH(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
     function renderCmp(){
@@ -291,17 +303,17 @@ fs.writeFileSync('sitemap.xml', sm, 'utf8');
 const xEsc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const feedItems = [
   {
-    title: `عروض وأسعار مكائن القهوة اليوم في السعودية (${todayAr})`,
+    title: 'عروض وأسعار مكائن القهوة في السعودية',
     link: 'https://qahwa.maelumatii.com/saudi-coffee-deals',
     desc: `مقارنة وأسعار أشهر ${machines.length} مكينة قهوة ومطحنة في أمازون السعودية ونون مع أداة مقارنة فورية.`,
   },
   {
-    title: `عروض وأسعار مكائن القهوة اليوم في الإمارات (${todayAr})`,
+    title: 'عروض وأسعار مكائن القهوة في الإمارات',
     link: 'https://qahwa.maelumatii.com/uae-coffee-deals',
     desc: `مقارنة وأسعار أشهر ${machines.length} مكينة قهوة ومطحنة في أمازون الإمارات ونون الإمارات بالدرهم.`,
   },
   {
-    title: `عروض وأسعار مكائن القهوة اليوم في مصر (${todayAr})`,
+    title: 'عروض وأسعار مكائن القهوة في مصر',
     link: 'https://qahwa.maelumatii.com/egypt-coffee-deals',
     desc: `مقارنة وأسعار أشهر ${machines.length} مكينة قهوة ومطحنة في أمازون مصر ونون مصر بالجنيه المصري.`,
   },
