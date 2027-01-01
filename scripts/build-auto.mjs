@@ -107,7 +107,7 @@ for (const mk of MARKETS) {
       <div class="product-box-header">
         <img class="product-img-thumb" src="/assets/img/${esc(m.cat)}.svg" alt="${esc(m.name)}" width="78" height="78" loading="lazy" />
         <h3>${esc(m.name)} <small style="font-size:.78rem;color:var(--muted)">(${esc(m.catAr)})</small></h3>
-        <span class="price-pill">نطاق تقريبي حسب الفئة</span>
+        <span class="price-pill">السعر يتغير، تحقق من المتجر</span>
       </div>
       <p><strong>الميزة الأبرز:</strong> ${esc(m.highlight)} · <strong>النظام/المقاس:</strong> ${esc(m.portafilter)}.</p>
       <div class="cta-row">
@@ -262,7 +262,7 @@ for (const mk of MARKETS) {
       if(!a||!b||!out)return;
       out.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:.93rem"><thead><tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">وجه المقارنة</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(a.name)+'</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--border,#ddd)">'+escH(b.name)+'</th></tr></thead><tbody>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>النوع</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.catAr)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.catAr)+'</td></tr>'
-        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الفئة السعرية</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+'نطاق تقريبي حسب الفئة'+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+'نطاق تقريبي حسب الفئة'+'</strong></td></tr>'
+        +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الفئة السعرية</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+'السعر يتغير، تحقق من المتجر'+'</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>'+'السعر يتغير، تحقق من المتجر'+'</strong></td></tr>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>البورتافلتر / النظام</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.portafilter)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.portafilter)+'</td></tr>'
         +'<tr><td style="padding:8px;border-bottom:1px solid var(--border,#eee)"><strong>الميزة الأبرز</strong></td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(a.highlight)+'</td><td style="padding:8px;border-bottom:1px solid var(--border,#eee)">'+escH(b.highlight)+'</td></tr>'
         +'<tr><td style="padding:8px"><strong>الشراء والمراجعة</strong></td>'
